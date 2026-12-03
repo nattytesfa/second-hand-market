@@ -13,4 +13,10 @@ return [
         'password_reset' => 'የይለፍ ቃል ተስተካክሏል። እባክዎ ይግቡ።',
         'locale_changed' => 'ቋንቋ ተቀይሯል።',
     ],
+    'actions' => [
+        'edit' => 'አርትዕ',
+        'delete' => 'ሰርዝ',
+        'cancel' => 'ሰርዝ',
+        'view' => 'ተመልከት',
+    ],
 ];

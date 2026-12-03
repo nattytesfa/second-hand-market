@@ -3,6 +3,9 @@
 return [
     'home' => 'Home',
     'dashboard' => 'Dashboard',
+    'my_listings' => 'My Listings',
+    'create_listing' => 'Sell an Item',
+    'moderation' => 'Moderation',
     'profile' => 'Profile',
     'verify_phone' => 'Verify Phone',
     'log_out' => 'Log Out',

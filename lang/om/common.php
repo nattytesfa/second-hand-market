@@ -13,4 +13,10 @@ return [
         'password_reset' => 'Jechi darbii haara’ameera. Maaloo seeni.',
         'locale_changed' => 'Afaan jijjiirameera.',
     ],
+    'actions' => [
+        'edit' => 'Gulaali',
+        'delete' => 'Haqi',
+        'cancel' => 'Dhiisi',
+        'view' => 'Ilaali',
+    ],
 ];

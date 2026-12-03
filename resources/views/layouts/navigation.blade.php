@@ -15,6 +15,19 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('navigation.dashboard') }}
                     </x-nav-link>
+                    @if (Auth::user()->phone_verified_at)
+                        <x-nav-link :href="route('listings.index')" :active="request()->routeIs('listings.*')">
+                            {{ __('navigation.my_listings') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('listings.create')" :active="request()->routeIs('listings.create')">
+                            {{ __('navigation.create_listing') }}
+                        </x-nav-link>
+                    @endif
+                    @if (Auth::user()->hasAdminAccess())
+                        <x-nav-link :href="route('admin.listings.pending')" :active="request()->routeIs('admin.listings.*')">
+                            {{ __('navigation.moderation') }}
+                        </x-nav-link>
+                    @endif
                 </div>
             </div>
 
@@ -95,6 +108,19 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('navigation.dashboard') }}
             </x-responsive-nav-link>
+            @if (Auth::user()->phone_verified_at)
+                <x-responsive-nav-link :href="route('listings.index')" :active="request()->routeIs('listings.index') || request()->routeIs('listings.show') || request()->routeIs('listings.edit')">
+                    {{ __('navigation.my_listings') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('listings.create')" :active="request()->routeIs('listings.create')">
+                    {{ __('navigation.create_listing') }}
+                </x-responsive-nav-link>
+            @endif
+            @if (Auth::user()->hasAdminAccess())
+                <x-responsive-nav-link :href="route('admin.listings.pending')" :active="request()->routeIs('admin.listings.*')">
+                    {{ __('navigation.moderation') }}
+                </x-responsive-nav-link>
+            @endif
         </div>
 
         <div class="border-t border-forest/10 pb-3 pt-4">

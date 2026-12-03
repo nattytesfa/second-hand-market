@@ -3,6 +3,9 @@
 return [
     'home' => 'ዋና ገጽ',
     'dashboard' => 'ዳሽቦርድ',
+    'my_listings' => 'የእኔ ማስታወቂያዎች',
+    'create_listing' => 'እቃ ሽጥ',
+    'moderation' => 'ግምገማ',
     'profile' => 'መገለጫ',
     'verify_phone' => 'ስልክ አረጋግጥ',
     'log_out' => 'ውጣ',

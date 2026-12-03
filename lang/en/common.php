@@ -13,4 +13,10 @@ return [
         'password_reset' => 'Password reset successfully. Please log in.',
         'locale_changed' => 'Language changed.',
     ],
+    'actions' => [
+        'edit' => 'Edit',
+        'delete' => 'Delete',
+        'cancel' => 'Cancel',
+        'view' => 'View',
+    ],
 ];
