@@ -29,4 +29,12 @@ return [
         'purchase_year_min' => 1970,
     ],
 
+    // Editable defaults for the Phase 4 admin settings screen. The stored
+    // values in marketplace_settings take precedence once an admin saves them.
+    'featured' => [
+        'price' => 0,
+        'duration_days' => 7,
+        'max_duration_days' => 365,
+    ],
+
 ];

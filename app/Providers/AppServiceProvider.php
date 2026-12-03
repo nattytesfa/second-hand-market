@@ -5,10 +5,12 @@ namespace App\Providers;
 use App\Models\Conversation;
 use App\Models\Item;
 use App\Models\ItemImage;
+use App\Models\Report;
 use App\Models\User;
 use App\Policies\ConversationPolicy;
 use App\Policies\ItemImagePolicy;
 use App\Policies\ItemPolicy;
+use App\Policies\ReportPolicy;
 use App\Policies\UserPolicy;
 use App\Services\AfroMessageOtpProvider;
 use App\Services\Contracts\ItemImageProcessor;
@@ -47,6 +49,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Item::class, ItemPolicy::class);
         Gate::policy(ItemImage::class, ItemImagePolicy::class);
         Gate::policy(Conversation::class, ConversationPolicy::class);
+        Gate::policy(Report::class, ReportPolicy::class);
 
         // Chat and report endpoints are rate limited per authenticated user
         // (or per IP for guests, though the routes require authentication).

@@ -47,8 +47,8 @@
                         </x-nav-link>
                     @endif
                     @if (Auth::user()->hasAdminAccess())
-                        <x-nav-link :href="route('admin.listings.pending')" :active="request()->routeIs('admin.listings.*')">
-                            {{ __('navigation.moderation') }}
+                        <x-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.*')">
+                            {{ __('navigation.admin') }}
                         </x-nav-link>
                     @endif
                 </div>
@@ -155,8 +155,8 @@
                 </x-responsive-nav-link>
             @endif
             @if (Auth::user()->hasAdminAccess())
-                <x-responsive-nav-link :href="route('admin.listings.pending')" :active="request()->routeIs('admin.listings.*')">
-                    {{ __('navigation.moderation') }}
+                <x-responsive-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.*')">
+                    {{ __('navigation.admin') }}
                 </x-responsive-nav-link>
             @endif
         </div>

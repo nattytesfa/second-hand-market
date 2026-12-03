@@ -11,6 +11,8 @@
 
     <div class="py-10 sm:py-12">
         <div class="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
+            @include('admin.partials.nav')
+
             <x-auth-session-status :status="session('status')" />
 
             @if ($items->isEmpty())

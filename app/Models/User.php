@@ -22,6 +22,15 @@ class User extends Authenticatable
 
     public const STATUS_BANNED = 'banned';
 
+    /**
+     * @var list<string>
+     */
+    public const STATUSES = [
+        self::STATUS_ACTIVE,
+        self::STATUS_SUSPENDED,
+        self::STATUS_BANNED,
+    ];
+
     public const ROLE_USER = 'user';
 
     public const ROLE_ADMIN = 'admin';

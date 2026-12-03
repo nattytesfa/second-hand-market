@@ -8,6 +8,7 @@ return [
     'inbox' => 'መልዕክት ሳጥን',
     'create_listing' => 'እቃ ሽጥ',
     'moderation' => 'ግምገማ',
+    'admin' => 'አስተዳደር',
     'profile' => 'መገለጫ',
     'verify_phone' => 'ስልክ አረጋግጥ',
     'log_out' => 'ውጣ',

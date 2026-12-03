@@ -8,6 +8,7 @@ return [
     'inbox' => 'Saanduqa Ergaa',
     'create_listing' => 'Meeshaa Gurguri',
     'moderation' => 'Gamaaggama',
+    'admin' => 'Bulchiinsa',
     'profile' => 'Maalummaa',
     'verify_phone' => 'Bilbila Mirkaansi',
     'log_out' => 'Ba’uu',

@@ -83,4 +83,14 @@ class ItemPolicy
             && ! $item->isOwnedBy($user)
             && $item->status === ItemStatus::Pending;
     }
+
+    /**
+     * Administrators may remove any listing from the marketplace, including
+     * reported and already-approved listings. Self-removal is denied to keep
+     * the same separation of duties as approve/reject actions.
+     */
+    public function remove(User $user, Item $item): bool
+    {
+        return $this->moderateAny($user) && ! $item->isOwnedBy($user);
+    }
 }

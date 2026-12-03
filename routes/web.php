@@ -1,6 +1,10 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ListingModerationController;
+use App\Http\Controllers\Admin\ReportManagementController;
+use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\UserManagementController;
 use App\Http\Controllers\ConversationController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\ItemController;
@@ -92,18 +96,38 @@ Route::middleware(['auth', 'account.active'])->group(function () {
     });
 });
 
-// Listing moderation. The "admin" middleware already allows both admins and
-// superadmins and terminates sessions for inactive accounts.
+// The "admin" middleware already allows both admins and superadmins and
+// terminates sessions for inactive accounts. Every controller action also
+// checks a policy ability so authorization is enforced at both layers.
 Route::middleware(['auth', 'account.active', 'admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
+        Route::get('/', DashboardController::class)->name('dashboard');
+
+        Route::get('/users', [UserManagementController::class, 'index'])->name('users.index');
+        Route::get('/users/{user}', [UserManagementController::class, 'show'])->whereNumber('user')->name('users.show');
+        Route::patch('/users/{user}/status', [UserManagementController::class, 'updateStatus'])
+            ->whereNumber('user')
+            ->name('users.status');
+
+        // "/listings/pending" must be registered before the {item} binding.
+        Route::get('/listings', [ListingModerationController::class, 'all'])->name('listings.index');
         Route::get('/listings/pending', [ListingModerationController::class, 'index'])->name('listings.pending');
         Route::get('/listings/{item}', [ListingModerationController::class, 'show'])->whereNumber('item')->name('listings.show');
         Route::patch('/listings/{item}/approve', [ListingModerationController::class, 'approve'])->whereNumber('item')->name('listings.approve');
         Route::patch('/listings/{item}/reject', [ListingModerationController::class, 'reject'])->whereNumber('item')->name('listings.reject');
+        Route::delete('/listings/{item}', [ListingModerationController::class, 'destroy'])->whereNumber('item')->name('listings.destroy');
+
+        Route::get('/reports', [ReportManagementController::class, 'index'])->name('reports.index');
+        Route::get('/reports/{report}', [ReportManagementController::class, 'show'])->whereNumber('report')->name('reports.show');
+        Route::patch('/reports/{report}/status', [ReportManagementController::class, 'updateStatus'])
+            ->whereNumber('report')
+            ->name('reports.status');
+
+        Route::get('/settings', [SettingController::class, 'edit'])->name('settings.edit');
+        Route::patch('/settings', [SettingController::class, 'update'])->name('settings.update');
     });
 
 // Superadmin-only routes belong in groups using the "superadmin" alias.
-// Full admin dashboards and statistics belong to Phase 4.
 require __DIR__.'/auth.php';

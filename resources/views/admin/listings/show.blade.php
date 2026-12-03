@@ -11,12 +11,17 @@
                 <p class="text-sm font-medium uppercase tracking-wider text-forest-soft">{{ __('moderation.review') }}</p>
                 <h2 class="mt-1 font-display text-2xl font-bold leading-tight text-ink">{{ $item->title }}</h2>
             </div>
-            <a href="{{ route('admin.listings.pending') }}" class="text-sm font-semibold text-stone transition hover:text-ink">{{ __('moderation.back_to_queue') }}</a>
+            <div class="flex flex-wrap gap-4">
+                <a href="{{ route('admin.listings.index') }}" class="text-sm font-semibold text-stone transition hover:text-ink">{{ __('admin.listings.back_to_listings') }}</a>
+                <a href="{{ route('admin.listings.pending') }}" class="text-sm font-semibold text-stone transition hover:text-ink">{{ __('moderation.back_to_queue') }}</a>
+            </div>
         </div>
     </x-slot>
 
     <div class="py-10 sm:py-12">
         <div class="mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-8">
+            @include('admin.partials.nav')
+
             <x-auth-session-status :status="session('status')" />
 
             <div class="grid gap-6 lg:grid-cols-3">
@@ -154,6 +159,20 @@
                             {{ __('moderation.not_pending') }}
                         </div>
                     @endif
+
+                    @can('remove', $item)
+                        <div class="rounded-panel border border-red-200 bg-red-50/70 p-6 shadow-soft">
+                            <h3 class="font-display text-base font-semibold text-red-800">{{ __('admin.listings.remove') }}</h3>
+                            <p class="mt-2 text-xs leading-relaxed text-red-700">{{ __('admin.listings.remove_help') }}</p>
+                            <form method="POST" action="{{ route('admin.listings.destroy', $item) }}" class="mt-4" onsubmit="return confirm(@js(__('admin.listings.confirm_remove')))">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="inline-flex w-full items-center justify-center rounded-xl bg-red-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-red-500">
+                                    {{ __('admin.listings.remove') }}
+                                </button>
+                            </form>
+                        </div>
+                    @endcan
                 </aside>
             </div>
         </div>

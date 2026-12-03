@@ -16,7 +16,21 @@ class Report extends Model
 
     public const STATUS_REVIEWED = 'reviewed';
 
+    public const STATUS_RESOLVED = 'resolved';
+
     public const STATUS_DISMISSED = 'dismissed';
+
+    /**
+     * Statuses an administrator may set while reviewing a report. "pending"
+     * remains reserved for newly submitted reports.
+     *
+     * @var list<string>
+     */
+    public const REVIEW_STATUSES = [
+        self::STATUS_REVIEWED,
+        self::STATUS_RESOLVED,
+        self::STATUS_DISMISSED,
+    ];
 
     public const TARGET_ITEM = 'item';
 
