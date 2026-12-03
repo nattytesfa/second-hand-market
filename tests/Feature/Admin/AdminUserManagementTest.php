@@ -189,6 +189,122 @@ class AdminUserManagementTest extends TestCase
         $this->assertSame(User::STATUS_ACTIVE, $otherSuperadmin->fresh()->status);
     }
 
+    public function test_superadmin_can_promote_and_demote_a_regular_user(): void
+    {
+        $superadmin = User::factory()->superAdmin()->create();
+        $user = User::factory()->create();
+
+        $this->actingAs($superadmin)
+            ->from(route('admin.users.show', $user))
+            ->patch(route('admin.users.role', $user), ['role' => User::ROLE_ADMIN])
+            ->assertRedirect(route('admin.users.show', $user))
+            ->assertSessionHas('status');
+
+        $this->assertSame(User::ROLE_ADMIN, $user->fresh()->role);
+
+        $this->actingAs($superadmin)
+            ->from(route('admin.users.show', $user))
+            ->patch(route('admin.users.role', $user), ['role' => User::ROLE_USER])
+            ->assertRedirect(route('admin.users.show', $user))
+            ->assertSessionHas('status');
+
+        $this->assertSame(User::ROLE_USER, $user->fresh()->role);
+    }
+
+    public function test_role_changes_require_a_valid_manageable_role(): void
+    {
+        $superadmin = User::factory()->superAdmin()->create();
+        $user = User::factory()->create();
+
+        $this->actingAs($superadmin)
+            ->from(route('admin.users.show', $user))
+            ->patch(route('admin.users.role', $user), ['role' => 'deleted'])
+            ->assertSessionHasErrors('role');
+
+        $this->actingAs($superadmin)
+            ->from(route('admin.users.show', $user))
+            ->patch(route('admin.users.role', $user), ['role' => User::ROLE_SUPERADMIN])
+            ->assertSessionHasErrors('role');
+
+        $this->actingAs($superadmin)
+            ->from(route('admin.users.show', $user))
+            ->patch(route('admin.users.role', $user), [])
+            ->assertSessionHasErrors('role');
+
+        $this->assertSame(User::ROLE_USER, $user->fresh()->role);
+    }
+
+    public function test_superadmin_cannot_change_their_own_role_or_another_superadmin_role(): void
+    {
+        $superadmin = User::factory()->superAdmin()->create();
+        $otherSuperadmin = User::factory()->superAdmin()->create();
+
+        $this->actingAs($superadmin)
+            ->patch(route('admin.users.role', $superadmin), ['role' => User::ROLE_ADMIN])
+            ->assertForbidden();
+
+        $this->actingAs($superadmin)
+            ->patch(route('admin.users.role', $otherSuperadmin), ['role' => User::ROLE_ADMIN])
+            ->assertForbidden();
+
+        $this->assertSame(User::ROLE_SUPERADMIN, $superadmin->fresh()->role);
+        $this->assertSame(User::ROLE_SUPERADMIN, $otherSuperadmin->fresh()->role);
+    }
+
+    public function test_admins_and_regular_users_cannot_change_roles(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $user = User::factory()->create();
+        $target = User::factory()->create();
+
+        $this->actingAs($admin)
+            ->patch(route('admin.users.role', $target), ['role' => User::ROLE_ADMIN])
+            ->assertForbidden();
+
+        $this->actingAs($user)
+            ->patch(route('admin.users.role', $target), ['role' => User::ROLE_ADMIN])
+            ->assertForbidden();
+
+        $this->assertSame(User::ROLE_USER, $target->fresh()->role);
+    }
+
+    public function test_role_form_is_only_visible_to_superadmins_for_manageable_accounts(): void
+    {
+        $superadmin = User::factory()->superAdmin()->create();
+        $otherSuperadmin = User::factory()->superAdmin()->create();
+        $admin = User::factory()->admin()->create();
+        $user = User::factory()->create();
+
+        $this->actingAs($superadmin)
+            ->get(route('admin.users.show', $user))
+            ->assertOk()
+            ->assertSeeText(__('admin.users.role_actions'));
+
+        $this->actingAs($superadmin)
+            ->get(route('admin.users.show', $admin))
+            ->assertOk()
+            ->assertSeeText(__('admin.users.role_actions'));
+
+        $this->actingAs($superadmin)
+            ->get(route('admin.users.show', $superadmin))
+            ->assertOk()
+            ->assertDontSeeText(__('admin.users.role_actions'));
+
+        $this->actingAs($superadmin)
+            ->get(route('admin.users.show', $otherSuperadmin))
+            ->assertOk()
+            ->assertDontSeeText(__('admin.users.role_actions'));
+
+        $this->actingAs($admin)
+            ->get(route('admin.users.show', $user))
+            ->assertOk()
+            ->assertDontSeeText(__('admin.users.role_actions'));
+
+        $this->actingAs($user)
+            ->get(route('admin.users.show', $user))
+            ->assertForbidden();
+    }
+
     public function test_user_management_pages_are_localized(): void
     {
         $admin = User::factory()->admin()->create();

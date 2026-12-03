@@ -120,6 +120,27 @@
                             </p>
                         @endif
                     </div>
+
+                    @can('updateRole', [$user, \App\Models\User::ROLE_ADMIN])
+                        <div class="rounded-panel border border-forest/10 bg-white/90 p-6 shadow-soft">
+                            <h3 class="font-display text-base font-semibold text-ink">{{ __('admin.users.role_actions') }}</h3>
+                            <p class="mt-2 text-xs leading-relaxed text-stone">{{ __('admin.users.role_help') }}</p>
+
+                            <form method="POST" action="{{ route('admin.users.role', $user) }}" class="mt-4 space-y-3" onsubmit="return confirm(@js(__('admin.users.confirm_role')))">
+                                @csrf
+                                @method('PATCH')
+
+                                <label for="user-role" class="block text-sm font-medium text-ink">{{ __('admin.users.change_role') }}</label>
+                                <select id="user-role" name="role" required class="block w-full rounded-xl border-forest/20 bg-white text-sm text-ink shadow-sm focus:border-forest focus:ring-forest">
+                                    @foreach (\App\Models\User::MANAGEABLE_ROLES as $role)
+                                        <option value="{{ $role }}" @selected(old('role', $user->role) === $role)>{{ __('admin.users.roles.'.$role) }}</option>
+                                    @endforeach
+                                </select>
+                                <x-input-error :messages="$errors->get('role')" />
+                                <x-primary-button class="w-full justify-center">{{ __('admin.users.update_role') }}</x-primary-button>
+                            </form>
+                        </div>
+                    @endcan
                 </aside>
             </div>
         </div>

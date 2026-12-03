@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\IndexUsersRequest;
+use App\Http\Requests\Admin\UpdateUserRoleRequest;
 use App\Http\Requests\Admin\UpdateUserStatusRequest;
 use App\Models\Report;
 use App\Models\User;
@@ -88,6 +89,17 @@ class UserManagementController extends Controller
 
         return back()->with('status', __('admin.users.status_updated', [
             'status' => __('admin.users.statuses.'.$status),
+        ]));
+    }
+
+    public function updateRole(UpdateUserRoleRequest $request, User $user): RedirectResponse
+    {
+        $role = $request->validated('role');
+
+        $user->forceFill(['role' => $role])->save();
+
+        return back()->with('status', __('admin.users.role_updated', [
+            'role' => __('admin.users.roles.'.$role),
         ]));
     }
 }

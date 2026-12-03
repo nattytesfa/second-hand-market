@@ -97,6 +97,12 @@ return [
         'no_listings' => 'Fayyadamaan kun tarreeffama hin uumne.',
         'no_reports' => 'Fayyadamaa kana irratti gabaasni hin jiru.',
         'back_to_users' => 'Gara fayyadamtootaa deebi’i',
+        'role_actions' => 'Gahee ramaduu',
+        'role_help' => 'Bulchaan ol’aanaan qofa akkauntota gidduu fayyadamaa fi bulchaa sadarkaa olkaasuu ykn gad buusuu danda’a. Akkauntota bulchaa ol’aanaa asitti jijjiiramuu hin danda’an.',
+        'change_role' => 'Gahee akkauntaa',
+        'update_role' => 'Gahee haaromsi',
+        'role_updated' => 'Gaalli akkauntaa gara :role jijjiirameera.',
+        'confirm_role' => 'Gahee akkauntaa kana jijjiiruu barbaadda? Kun wanta fayyadamaan dhaquu danda’u battalumatti jijjiira.',
     ],
 
     'listings' => [
@@ -183,5 +189,7 @@ return [
         'featured_duration_integer' => 'Yeroon tarreeffama adda ta’e lakkoofsa guyyaa guutuu ta’uu qaba.',
         'featured_duration_min' => 'Yeroon tarreeffama adda ta’e yoo xiqqaate guyyaa tokko ta’uu qaba.',
         'featured_duration_max' => 'Yeroon tarreeffama adda ta’e guyyaa 365 caalaa hin qabaatu.',
+        'role_required' => 'Gahee akkauntaa filadhu.',
+        'role_invalid' => 'Gaalli akkauntaa filatame sirrii hin taane.',
     ],
 ];

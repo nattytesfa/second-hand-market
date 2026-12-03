@@ -97,6 +97,12 @@ return [
         'no_listings' => 'This user has not created any listings.',
         'no_reports' => 'No reports target this user.',
         'back_to_users' => 'Back to users',
+        'role_actions' => 'Role assignment',
+        'role_help' => 'Only superadmins can promote or demote accounts between user and admin. Superadmin accounts cannot be changed here.',
+        'change_role' => 'Account role',
+        'update_role' => 'Update role',
+        'role_updated' => 'Account role changed to :role.',
+        'confirm_role' => 'Change this account role? This immediately changes what the user can access.',
     ],
 
     'listings' => [
@@ -183,5 +189,7 @@ return [
         'featured_duration_integer' => 'The featured listing duration must be a whole number of days.',
         'featured_duration_min' => 'The featured listing duration must be at least one day.',
         'featured_duration_max' => 'The featured listing duration may not exceed 365 days.',
+        'role_required' => 'Choose an account role.',
+        'role_invalid' => 'The selected account role is invalid.',
     ],
 ];

@@ -110,6 +110,9 @@ Route::middleware(['auth', 'account.active', 'admin'])
         Route::patch('/users/{user}/status', [UserManagementController::class, 'updateStatus'])
             ->whereNumber('user')
             ->name('users.status');
+        Route::patch('/users/{user}/role', [UserManagementController::class, 'updateRole'])
+            ->whereNumber('user')
+            ->name('users.role');
 
         // "/listings/pending" must be registered before the {item} binding.
         Route::get('/listings', [ListingModerationController::class, 'all'])->name('listings.index');
