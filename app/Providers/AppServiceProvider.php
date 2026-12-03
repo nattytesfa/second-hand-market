@@ -2,9 +2,11 @@
 
 namespace App\Providers;
 
+use App\Models\Conversation;
 use App\Models\Item;
 use App\Models\ItemImage;
 use App\Models\User;
+use App\Policies\ConversationPolicy;
 use App\Policies\ItemImagePolicy;
 use App\Policies\ItemPolicy;
 use App\Policies\UserPolicy;
@@ -13,7 +15,10 @@ use App\Services\Contracts\ItemImageProcessor;
 use App\Services\Contracts\OtpProvider;
 use App\Services\InterventionItemImageProcessor;
 use App\Services\PassthroughItemImageProcessor;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -41,5 +46,24 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(User::class, UserPolicy::class);
         Gate::policy(Item::class, ItemPolicy::class);
         Gate::policy(ItemImage::class, ItemImagePolicy::class);
+        Gate::policy(Conversation::class, ConversationPolicy::class);
+
+        // Chat and report endpoints are rate limited per authenticated user
+        // (or per IP for guests, though the routes require authentication).
+        RateLimiter::for('messages', fn (Request $request): Limit => Limit::perMinute(
+            (int) config('chat.rate_limits.messages', 20)
+        )->by($request->user()?->getAuthIdentifier() ?: $request->ip()));
+
+        RateLimiter::for('conversations', fn (Request $request): Limit => Limit::perMinute(
+            (int) config('chat.rate_limits.conversations', 10)
+        )->by($request->user()?->getAuthIdentifier() ?: $request->ip()));
+
+        RateLimiter::for('reports', fn (Request $request): Limit => Limit::perMinute(
+            (int) config('chat.rate_limits.reports', 10)
+        )->by($request->user()?->getAuthIdentifier() ?: $request->ip()));
+
+        RateLimiter::for('chat-poll', fn (Request $request): Limit => Limit::perMinute(
+            (int) config('chat.rate_limits.poll', 120)
+        )->by($request->user()?->getAuthIdentifier() ?: $request->ip()));
     }
 }

@@ -4,6 +4,8 @@ return [
     'home' => 'Fuula Duraa',
     'dashboard' => 'Daashboordii',
     'my_listings' => 'Tarreeffamoota Koo',
+    'favorites' => 'Jaallatamoota',
+    'inbox' => 'Saanduqa Ergaa',
     'create_listing' => 'Meeshaa Gurguri',
     'moderation' => 'Gamaaggama',
     'profile' => 'Maalummaa',

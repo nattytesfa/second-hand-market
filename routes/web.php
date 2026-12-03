@@ -1,16 +1,20 @@
 <?php
 
 use App\Http\Controllers\Admin\ListingModerationController;
+use App\Http\Controllers\ConversationController;
+use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\ItemImageController;
 use App\Http\Controllers\LocaleController;
+use App\Http\Controllers\MarketplaceController;
+use App\Http\Controllers\MessageController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicItemController;
+use App\Http\Controllers\ReportController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-})->name('home');
+Route::get('/', [MarketplaceController::class, 'home'])->name('home');
+Route::get('/marketplace', [MarketplaceController::class, 'index'])->name('marketplace.index');
 
 // Public item detail page. Hidden listings respond with 404 from the controller.
 Route::get('/items/{item}/{slug?}', [PublicItemController::class, 'show'])
@@ -27,6 +31,50 @@ Route::middleware(['auth', 'account.active'])->group(function () {
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::match(['put', 'patch'], '/profile', [ProfileController::class, 'update'])->name('profile.update');
+
+    // Favorites are a buyer feature and do not require phone verification.
+    Route::get('/favorites', [FavoriteController::class, 'index'])->name('favorites.index');
+    Route::post('/favorites/{item}', [FavoriteController::class, 'store'])
+        ->whereNumber('item')
+        ->name('favorites.store');
+    Route::delete('/favorites/{item}', [FavoriteController::class, 'destroy'])
+        ->whereNumber('item')
+        ->name('favorites.destroy');
+
+    // Inbox, conversation history and reporting only require an active
+    // account. Starting a conversation and sending messages additionally
+    // require a verified phone, matching listing creation rules.
+    Route::get('/inbox', [ConversationController::class, 'index'])->name('conversations.index');
+    Route::get('/conversations/{conversation}', [ConversationController::class, 'show'])
+        ->whereNumber('conversation')
+        ->name('conversations.show');
+    Route::get('/conversations/{conversation}/messages', [ConversationController::class, 'poll'])
+        ->whereNumber('conversation')
+        ->middleware('throttle:chat-poll')
+        ->name('conversations.messages.poll');
+
+    Route::post('/items/{item}/chat', [ConversationController::class, 'start'])
+        ->whereNumber('item')
+        ->middleware(['phone.verified', 'throttle:conversations'])
+        ->name('conversations.start');
+
+    Route::post('/conversations/{conversation}/messages', [MessageController::class, 'store'])
+        ->whereNumber('conversation')
+        ->middleware(['phone.verified', 'throttle:messages'])
+        ->name('conversations.messages.store');
+
+    Route::post('/items/{item}/report', [ReportController::class, 'storeItem'])
+        ->whereNumber('item')
+        ->middleware('throttle:reports')
+        ->name('reports.item');
+    Route::post('/users/{user}/report', [ReportController::class, 'storeUser'])
+        ->whereNumber('user')
+        ->middleware('throttle:reports')
+        ->name('reports.user');
+    Route::post('/conversations/{conversation}/report', [ReportController::class, 'storeConversation'])
+        ->whereNumber('conversation')
+        ->middleware('throttle:reports')
+        ->name('reports.conversation');
 
     Route::middleware('phone.verified')->group(function () {
         Route::get('/listings', [ItemController::class, 'index'])->name('listings.index');

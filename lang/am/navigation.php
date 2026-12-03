@@ -4,6 +4,8 @@ return [
     'home' => 'ዋና ገጽ',
     'dashboard' => 'ዳሽቦርድ',
     'my_listings' => 'የእኔ ማስታወቂያዎች',
+    'favorites' => 'ተወዳጆች',
+    'inbox' => 'መልዕክት ሳጥን',
     'create_listing' => 'እቃ ሽጥ',
     'moderation' => 'ግምገማ',
     'profile' => 'መገለጫ',

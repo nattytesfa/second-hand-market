@@ -88,7 +88,7 @@ class LocalizationTest extends TestCase
         app()->setLocale('en');
     }
 
-    public function test_switcher_is_on_home_for_guests_and_profile_settings_for_users(): void
+    public function test_switcher_is_on_the_marketplace_home_and_profile_settings(): void
     {
         $this->get('/')
             ->assertSee('አማርኛ')
@@ -100,9 +100,12 @@ class LocalizationTest extends TestCase
 
         $user = User::factory()->create();
 
+        // Phase 3.1 makes the language switcher part of the public marketplace
+        // header, including for signed-in visitors.
         $this->actingAs($user)->get('/')
             ->assertOk()
-            ->assertDontSee('አማርኛ');
+            ->assertSee('አማርኛ')
+            ->assertSee('Afaan Oromoo');
 
         $this->actingAs($user)->get('/dashboard')
             ->assertOk()

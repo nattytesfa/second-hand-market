@@ -30,11 +30,54 @@
         <div class="flex min-h-screen flex-col">
             <header class="sticky top-0 z-40 border-b border-forest/10 bg-white/85 backdrop-blur-md">
                 <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 sm:h-[4.25rem]">
-                    <a href="{{ route('home') }}">
+                    <a href="{{ route('home') }}" class="shrink-0">
                         <x-application-logo class="[&_span]:hidden sm:[&_span]:inline" />
                     </a>
 
+                    <nav class="hidden items-center gap-1 md:flex" aria-label="{{ __('marketplace.nav.label') }}">
+                        <a href="{{ route('home') }}" @class([
+                            'rounded-lg px-3 py-2 text-sm font-semibold transition',
+                            'bg-mist text-ink' => request()->routeIs('home'),
+                            'text-stone hover:bg-mist hover:text-ink' => ! request()->routeIs('home'),
+                        ])>{{ __('marketplace.nav.home') }}</a>
+                        <a href="{{ route('marketplace.index') }}" @class([
+                            'rounded-lg px-3 py-2 text-sm font-semibold transition',
+                            'bg-mist text-ink' => request()->routeIs('marketplace.*'),
+                            'text-stone hover:bg-mist hover:text-ink' => ! request()->routeIs('marketplace.*'),
+                        ])>{{ __('marketplace.nav.browse') }}</a>
+                        @auth
+                            <a href="{{ route('favorites.index') }}" @class([
+                                'rounded-lg px-3 py-2 text-sm font-semibold transition',
+                                'bg-mist text-ink' => request()->routeIs('favorites.*'),
+                                'text-stone hover:bg-mist hover:text-ink' => ! request()->routeIs('favorites.*'),
+                            ])>{{ __('navigation.favorites') }}</a>
+                            <a href="{{ route('conversations.index') }}" @class([
+                                'rounded-lg px-3 py-2 text-sm font-semibold transition',
+                                'bg-mist text-ink' => request()->routeIs('conversations.*'),
+                                'text-stone hover:bg-mist hover:text-ink' => ! request()->routeIs('conversations.*'),
+                            ])>{{ __('navigation.inbox') }}</a>
+                        @endauth
+                        @auth
+                            @if (auth()->user()->isPhoneVerified())
+                                <a href="{{ route('listings.create') }}" class="rounded-lg px-3 py-2 text-sm font-semibold text-stone transition hover:bg-mist hover:text-ink">{{ __('marketplace.nav.sell') }}</a>
+                            @endif
+                        @else
+                            <a href="{{ route('register') }}" class="rounded-lg px-3 py-2 text-sm font-semibold text-stone transition hover:bg-mist hover:text-ink">{{ __('marketplace.nav.sell') }}</a>
+                        @endauth
+                    </nav>
+
                     <div class="flex items-center gap-2 sm:gap-4">
+                        <a href="{{ route('marketplace.index') }}" class="rounded-lg px-2 py-2 text-sm font-semibold text-stone transition hover:bg-mist hover:text-ink md:hidden">
+                            {{ __('marketplace.nav.browse') }}
+                        </a>
+                        @auth
+                            <a href="{{ route('favorites.index') }}" class="rounded-lg px-2 py-2 text-sm font-semibold text-stone transition hover:bg-mist hover:text-ink md:hidden">
+                                {{ __('navigation.favorites') }}
+                            </a>
+                            <a href="{{ route('conversations.index') }}" class="rounded-lg px-2 py-2 text-sm font-semibold text-stone transition hover:bg-mist hover:text-ink md:hidden">
+                                {{ __('navigation.inbox') }}
+                            </a>
+                        @endauth
                         <x-locale-switcher />
 
                         @auth
@@ -54,13 +97,28 @@
             </header>
 
             <main class="flex-1">
+                @if (session('status') || session('error'))
+                    <div class="mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
+                        <x-auth-session-status :status="session('status')" />
+
+                        @if (session('error'))
+                            <div class="mt-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm font-medium text-red-800" role="alert">
+                                {{ session('error') }}
+                            </div>
+                        @endif
+                    </div>
+                @endif
+
                 {{ $slot }}
             </main>
 
             <footer class="border-t border-forest/10 bg-white/60">
                 <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-6 text-sm text-stone sm:flex-row sm:px-6 lg:px-8">
                     <p>{{ config('app.name', 'Adama Second-Hand Market') }}</p>
-                    <a href="{{ route('home') }}" class="font-semibold text-stone transition hover:text-ink">{{ __('listings.public.back_home') }}</a>
+                    <div class="flex flex-wrap items-center justify-center gap-4">
+                        <a href="{{ route('marketplace.index') }}" class="font-semibold text-stone transition hover:text-ink">{{ __('marketplace.nav.browse') }}</a>
+                        <a href="{{ route('home') }}" class="font-semibold text-stone transition hover:text-ink">{{ __('listings.public.back_home') }}</a>
+                    </div>
                 </div>
             </footer>
         </div>

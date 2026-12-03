@@ -1,3 +1,11 @@
+@php
+    $favoriteCount = Auth::user()->favorites()->count();
+    $unreadMessageCount = \App\Models\Message::query()
+        ->unreadFor(Auth::user())
+        ->whereHas('conversation', fn ($query) => $query->forParticipant(Auth::user()))
+        ->count();
+@endphp
+
 <nav x-data="{ open: false }" class="relative z-50 border-b border-forest/10 bg-white/80 backdrop-blur-md">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="relative flex h-16 justify-between sm:h-[4.25rem]">
@@ -11,6 +19,21 @@
                 <div class="hidden space-x-1 sm:-my-px sm:ms-8 sm:flex">
                     <x-nav-link :href="route('home')" :active="request()->routeIs('home')">
                         {{ __('navigation.home') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('marketplace.index')" :active="request()->routeIs('marketplace.*')">
+                        {{ __('marketplace.nav.browse') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('favorites.index')" :active="request()->routeIs('favorites.*')">
+                        <span>{{ __('navigation.favorites') }}</span>
+                        @if ($favoriteCount > 0)
+                            <span class="ms-1.5 rounded-full bg-forest px-1.5 py-0.5 text-[10px] font-bold leading-none text-white">{{ $favoriteCount }}</span>
+                        @endif
+                    </x-nav-link>
+                    <x-nav-link :href="route('conversations.index')" :active="request()->routeIs('conversations.*')">
+                        <span>{{ __('navigation.inbox') }}</span>
+                        @if ($unreadMessageCount > 0)
+                            <span class="ms-1.5 rounded-full bg-forest px-1.5 py-0.5 text-[10px] font-bold leading-none text-white">{{ $unreadMessageCount }}</span>
+                        @endif
                     </x-nav-link>
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('navigation.dashboard') }}
@@ -104,6 +127,21 @@
         <div class="space-y-1 pb-3 pt-2">
             <x-responsive-nav-link :href="route('home')" :active="request()->routeIs('home')">
                 {{ __('navigation.home') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('marketplace.index')" :active="request()->routeIs('marketplace.*')">
+                {{ __('marketplace.nav.browse') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('favorites.index')" :active="request()->routeIs('favorites.*')">
+                <span>{{ __('navigation.favorites') }}</span>
+                @if ($favoriteCount > 0)
+                    <span class="ms-1.5 rounded-full bg-forest px-1.5 py-0.5 text-[10px] font-bold leading-none text-white">{{ $favoriteCount }}</span>
+                @endif
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('conversations.index')" :active="request()->routeIs('conversations.*')">
+                <span>{{ __('navigation.inbox') }}</span>
+                @if ($unreadMessageCount > 0)
+                    <span class="ms-1.5 rounded-full bg-forest px-1.5 py-0.5 text-[10px] font-bold leading-none text-white">{{ $unreadMessageCount }}</span>
+                @endif
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('navigation.dashboard') }}
