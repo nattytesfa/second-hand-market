@@ -91,7 +91,10 @@ class AfroMessageOtpProvider implements OtpProvider
                 ->timeout(10)
                 ->get($endpoint, $query);
         } catch (ConnectionException $exception) {
-            Log::warning('AfroMessage OTP request could not be completed.', ['path' => $path]);
+            Log::warning('AfroMessage OTP request could not be completed.', [
+                'path' => $path,
+                'error' => $exception->getMessage(),
+            ]);
 
             throw new SmsDeliveryException('AfroMessage delivery failed.', previous: $exception);
         }

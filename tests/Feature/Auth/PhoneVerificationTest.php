@@ -4,9 +4,11 @@ namespace Tests\Feature\Auth;
 
 use App\Models\PhoneVerification;
 use App\Models\User;
+use App\Services\Contracts\OtpProvider;
 use App\Services\PhoneVerificationService;
 use App\Support\EthiopianPhone;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Support\FakeOtpProvider;
 use Tests\TestCase;
 
 class PhoneVerificationTest extends TestCase
@@ -146,6 +148,23 @@ class PhoneVerificationTest extends TestCase
 
         $this->actingAs($user)->get('/dashboard')
             ->assertRedirect(route('otp.create', absolute: false));
+    }
+
+    public function test_verify_survives_sms_delivery_failure(): void
+    {
+        $user = User::factory()->unverified()->create();
+        $service = app(PhoneVerificationService::class);
+        $service->send($user->phone);
+        $code = $this->sms->codeFor($user->phone);
+
+        $failing = new FakeOtpProvider();
+        $failing->shouldFail = true;
+        $this->app->instance(OtpProvider::class, $failing);
+
+        $this->actingAs($user)->post('/verify-phone', ['code' => $code])
+            ->assertSessionHasErrors('code');
+
+        $this->assertNull($user->fresh()->phone_verified_at);
     }
 
     public function test_a_new_code_can_be_requested_after_the_throttle_window(): void

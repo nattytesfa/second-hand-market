@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Exceptions\OtpResendThrottledException;
+use App\Exceptions\SmsDeliveryException;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\VerifyPhoneRequest;
 use App\Services\PhoneVerificationService;
@@ -31,7 +32,17 @@ class PhoneVerificationController extends Controller
             return redirect()->route($user->landingRoute());
         }
 
-        if (! $verification->verify($user->phone, $request->string('code')->toString())) {
+        try {
+            $verified = $verification->verify($user->phone, $request->string('code')->toString());
+        } catch (SmsDeliveryException $exception) {
+            report($exception);
+
+            throw ValidationException::withMessages([
+                'code' => __('phone.delivery_failed'),
+            ]);
+        }
+
+        if (! $verified) {
             throw ValidationException::withMessages([
                 'code' => __('phone.invalid_or_expired'),
             ]);

@@ -35,6 +35,9 @@ class FakeOtpProvider implements OtpProvider
 
     public function verify(string $phone, string $code, array $options = []): bool
     {
+        if ($this->shouldFail) {
+            throw new \App\Exceptions\SmsDeliveryException('AfroMessage delivery failed.');
+        }
         $purpose = $options['purpose'] ?? null;
 
         if (is_string($purpose) && $purpose !== '') {

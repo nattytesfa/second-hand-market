@@ -13,6 +13,7 @@ use Illuminate\Foundation\Configuration\Middleware;
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         web: __DIR__.'/../routes/web.php',
+        api: __DIR__.'/../routes/api.php',
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
@@ -23,6 +24,15 @@ return Application::configure(basePath: dirname(__DIR__))
             'admin' => EnsureUserHasAdminRole::class,
             'superadmin' => EnsureUserIsSuperAdmin::class,
             'buyer.only' => RedirectAdminsToDashboard::class,
+        ]);
+
+        // API routes use the session `auth` guard (Sanctum is not installed),
+        // so the session must be available on API requests too. CSRF is
+        // deliberately omitted so server-to-server webhooks keep working.
+        $middleware->api(prepend: [
+            \Illuminate\Cookie\Middleware\EncryptCookies::class,
+            \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
+            \Illuminate\Session\Middleware\StartSession::class,
         ]);
 
         // Session selection must be applied to every web route, including

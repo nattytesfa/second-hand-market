@@ -59,7 +59,9 @@ class AfroSmsService implements SmsService
                 ->post($config['endpoint'], $payload);
         } catch (ConnectionException $exception) {
             // Connection errors contain no message body, but log only a generic notice.
-            Log::warning('AfroMessage request could not be completed.');
+            Log::warning('AfroMessage request could not be completed.', [
+                'error' => $exception->getMessage(),
+            ]);
 
             throw new SmsDeliveryException('AfroMessage delivery failed.', previous: $exception);
         }

@@ -68,7 +68,17 @@ class PasswordResetController extends Controller
 
         $user = User::where('phone', $phone)->first();
 
-        if (! $user || ! $service->verifyPasswordResetCode($phone, $validated['code'])) {
+        try {
+            $verified = $user && $service->verifyPasswordResetCode($phone, $validated['code']);
+        } catch (SmsDeliveryException $exception) {
+            report($exception);
+
+            throw ValidationException::withMessages([
+                'code' => __('phone.delivery_failed'),
+            ]);
+        }
+
+        if (! $verified) {
             throw ValidationException::withMessages([
                 'code' => __('phone.invalid_or_expired'),
             ]);
