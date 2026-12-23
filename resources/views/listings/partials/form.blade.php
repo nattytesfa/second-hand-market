@@ -43,142 +43,199 @@
     })"
     class="space-y-6"
 >
-    <div>
-        <x-input-label for="title" :value="__('listings.fields.title')" />
-        <x-text-input id="title" name="title" type="text" class="mt-1.5 block w-full" :value="old('title', $item->title ?? '')" required maxlength="120" />
-        <x-input-error :messages="$errors->get('title')" class="mt-2" />
-    </div>
-
-    <div>
-        <x-input-label for="description" :value="__('listings.fields.description')" />
-        <textarea id="description" name="description" rows="5" required class="mt-1.5 block w-full rounded-xl border-forest/15 bg-white text-ink shadow-sm focus:border-forest-soft focus:ring-forest-soft/40">{{ old('description', $item->description ?? '') }}</textarea>
-        <x-input-error :messages="$errors->get('description')" class="mt-2" />
-    </div>
-
-    <div class="grid gap-6 sm:grid-cols-2">
-        <div>
-            <x-input-label for="parent_category_id" :value="__('listings.fields.category')" />
-            <select id="parent_category_id" name="parent_category_id" x-model="parentId" @change="onParentChange()" required class="mt-1.5 block w-full rounded-xl border-forest/15 bg-white text-ink shadow-sm focus:border-forest-soft focus:ring-forest-soft/40">
-                <option value="">—</option>
-                <template x-for="category in categories" :key="category.id">
-                    <option :value="String(category.id)" x-text="category.name"></option>
-                </template>
-            </select>
-            <x-input-error :messages="$errors->get('parent_category_id')" class="mt-2" />
+    <section class="card overflow-hidden">
+        <div class="flex items-center gap-3 border-b border-slate-100 px-5 py-4 sm:px-6">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-forest/10 text-[11px] font-bold text-forest">01</span>
+            <div>
+                <h2 class="font-display text-base font-bold text-ink">{{ __('listings.details') }}</h2>
+                <p class="mt-0.5 text-xs text-stone">{{ __('listings.fields.title') }} &middot; {{ __('listings.fields.description') }}</p>
+            </div>
         </div>
 
-        <div x-show="hasChildren" x-cloak>
-            <x-input-label for="category_id" :value="__('listings.fields.subcategory')" />
-            <select id="category_id" name="category_id" x-model="categoryId" @change="refreshSchema()" class="mt-1.5 block w-full rounded-xl border-forest/15 bg-white text-ink shadow-sm focus:border-forest-soft focus:ring-forest-soft/40">
-                <option value="">—</option>
-                <template x-for="child in currentChildren" :key="child.id">
-                    <option :value="String(child.id)" x-text="child.name"></option>
-                </template>
-            </select>
-            <x-input-error :messages="$errors->get('category_id')" class="mt-2" />
-        </div>
-    </div>
+        <div class="card-pad space-y-5">
+            <div>
+                <x-input-label for="title" :value="__('listings.fields.title')" />
+                <x-text-input id="title" name="title" type="text" class="input mt-2" :value="old('title', $item->title ?? '')" required maxlength="120" />
+                <x-input-error :messages="$errors->get('title')" class="mt-2" />
+            </div>
 
-    <div class="grid gap-6 sm:grid-cols-2">
-        <div>
-            <x-input-label for="area_id" :value="__('listings.fields.area')" />
-            <select id="area_id" name="area_id" required class="mt-1.5 block w-full rounded-xl border-forest/15 bg-white text-ink shadow-sm focus:border-forest-soft focus:ring-forest-soft/40">
-                <option value="">—</option>
-                @foreach ($areas as $area)
-                    <option value="{{ $area->id }}" @selected((string) old('area_id', $item->area_id ?? '') === (string) $area->id)>
-                        {{ $area->translatedName() }} ({{ $area->type->value }})
-                    </option>
-                @endforeach
-            </select>
-            <p class="mt-1 text-xs text-stone">{{ __('listings.help.area') }}</p>
-            <x-input-error :messages="$errors->get('area_id')" class="mt-2" />
+            <div>
+                <x-input-label for="description" :value="__('listings.fields.description')" />
+                <textarea id="description" name="description" rows="5" required class="input mt-2">{{ old('description', $item->description ?? '') }}</textarea>
+                <x-input-error :messages="$errors->get('description')" class="mt-2" />
+            </div>
+        </div>
+    </section>
+
+    <section class="card overflow-hidden">
+        <div class="flex items-center gap-3 border-b border-slate-100 px-5 py-4 sm:px-6">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-forest/10 text-[11px] font-bold text-forest">02</span>
+            <div>
+                <h2 class="font-display text-base font-bold text-ink">{{ __('listings.fields.category') }}</h2>
+                <p class="mt-0.5 text-xs text-stone">{{ __('listings.fields.subcategory') }} &middot; {{ __('listings.fields.area') }} &middot; {{ __('listings.fields.condition') }}</p>
+            </div>
         </div>
 
-        <div>
-            <x-input-label for="condition" :value="__('listings.fields.condition')" />
-            <select id="condition" name="condition" required class="mt-1.5 block w-full rounded-xl border-forest/15 bg-white text-ink shadow-sm focus:border-forest-soft focus:ring-forest-soft/40">
-                @foreach ($conditions as $condition)
-                    <option value="{{ $condition->value }}" @selected(old('condition', $item->condition->value ?? '') === $condition->value)>
-                        {{ __('listings.condition.'.$condition->value) }}
-                    </option>
-                @endforeach
-            </select>
-            <x-input-error :messages="$errors->get('condition')" class="mt-2" />
-        </div>
-    </div>
-
-    <div class="grid gap-6 sm:grid-cols-2">
-        <div>
-            <x-input-label for="price" :value="__('listings.fields.price')" />
-            <x-text-input id="price" name="price" type="number" step="0.01" min="1" class="mt-1.5 block w-full" :value="old('price', $item->price ?? '')" required />
-            <x-input-error :messages="$errors->get('price')" class="mt-2" />
-            <label class="mt-3 inline-flex items-center gap-2 text-sm text-ink">
-                <input type="checkbox" name="is_negotiable" value="1" class="rounded border-forest/20 text-forest focus:ring-forest-soft/40" @checked(old('is_negotiable', $item->is_negotiable ?? false))>
-                {{ __('listings.fields.negotiable') }}
-            </label>
-        </div>
-
-        <div>
-            <x-input-label for="purchase_year" :value="__('listings.fields.purchase_year')" />
-            <x-text-input id="purchase_year" name="purchase_year" type="number" min="1970" max="{{ date('Y') }}" class="mt-1.5 block w-full" :value="old('purchase_year', $item->purchase_year ?? '')" />
-            <x-input-error :messages="$errors->get('purchase_year')" class="mt-2" />
-        </div>
-    </div>
-
-    <div>
-        <x-input-label for="reason_for_selling" :value="__('listings.fields.reason_for_selling')" />
-        <x-text-input id="reason_for_selling" name="reason_for_selling" type="text" class="mt-1.5 block w-full" :value="old('reason_for_selling', $item->reason_for_selling ?? '')" maxlength="500" />
-        <x-input-error :messages="$errors->get('reason_for_selling')" class="mt-2" />
-    </div>
-
-    <div x-show="schema.length" x-cloak class="rounded-xl border border-forest/10 bg-fog/60 p-4">
-        <h3 class="font-display text-base font-semibold text-ink">{{ __('listings.fields.attributes') }}</h3>
-        <p class="mt-1 text-sm text-stone">{{ __('listings.help.category_attributes') }}</p>
-        <div class="mt-4 grid gap-4 sm:grid-cols-2">
-            <template x-for="field in schema" :key="field.key">
+        <div class="card-pad space-y-5">
+            <div class="grid gap-5 sm:grid-cols-2">
                 <div>
-                    <label class="block text-sm font-medium text-ink" :for="'attr_'+field.key" x-text="labels[field.key] || field.key"></label>
-                    <input
-                        :id="'attr_'+field.key"
-                        :name="'attributes['+field.key+']'"
-                        :type="field.type === 'integer' || field.type === 'numeric' ? 'number' : 'text'"
-                        class="mt-1.5 block w-full rounded-xl border-forest/15 bg-white text-ink shadow-sm focus:border-forest-soft focus:ring-forest-soft/40"
-                        x-model="attributes[field.key]"
-                    >
+                    <x-input-label for="parent_category_id" :value="__('listings.fields.category')" />
+                    <select id="parent_category_id" name="parent_category_id" x-model="parentId" @change="onParentChange()" required class="input mt-2">
+                        <option value="">—</option>
+                        <template x-for="category in categories" :key="category.id">
+                            <option :value="String(category.id)" x-text="category.name"></option>
+                        </template>
+                    </select>
+                    <x-input-error :messages="$errors->get('parent_category_id')" class="mt-2" />
                 </div>
-            </template>
+
+                <div x-show="hasChildren" x-cloak>
+                    <x-input-label for="category_id" :value="__('listings.fields.subcategory')" />
+                    <select id="category_id" name="category_id" x-model="categoryId" @change="refreshSchema()" class="input mt-2">
+                        <option value="">—</option>
+                        <template x-for="child in currentChildren" :key="child.id">
+                            <option :value="String(child.id)" x-text="child.name"></option>
+                        </template>
+                    </select>
+                    <x-input-error :messages="$errors->get('category_id')" class="mt-2" />
+                </div>
+            </div>
+
+            <div class="grid gap-5 sm:grid-cols-2">
+                <div>
+                    <x-input-label for="area_id" :value="__('listings.fields.area')" />
+                    <select id="area_id" name="area_id" required class="input mt-2">
+                        <option value="">—</option>
+                        @foreach ($areas as $area)
+                            <option value="{{ $area->id }}" @selected((string) old('area_id', $item->area_id ?? '') === (string) $area->id)>
+                                {{ $area->translatedName() }} ({{ $area->type->value }})
+                            </option>
+                        @endforeach
+                    </select>
+                    <p class="mt-1.5 text-xs leading-relaxed text-stone">{{ __('listings.help.area') }}</p>
+                    <x-input-error :messages="$errors->get('area_id')" class="mt-2" />
+                </div>
+
+                <div>
+                    <x-input-label for="condition" :value="__('listings.fields.condition')" />
+                    <select id="condition" name="condition" required class="input mt-2">
+                        @foreach ($conditions as $condition)
+                            <option value="{{ $condition->value }}" @selected(old('condition', $item->condition->value ?? '') === $condition->value)>
+                                {{ __('listings.condition.'.$condition->value) }}
+                            </option>
+                        @endforeach
+                    </select>
+                    <x-input-error :messages="$errors->get('condition')" class="mt-2" />
+                </div>
+            </div>
         </div>
-        <x-input-error :messages="$errors->get('attributes')" class="mt-2" />
-        <x-input-error :messages="collect($errors->get('attributes.*'))->flatten()->all()" class="mt-2" />
-    </div>
+    </section>
 
-    <div>
-        <x-input-label for="images" :value="__('listings.fields.images')" />
-        <p class="mt-1 text-sm text-stone">{{ __('listings.help.images', ['max' => $maxImages]) }}</p>
-        <input
-            id="images"
-            name="images[]"
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-            multiple
-            @change="onImagesSelected($event)"
-            @if (! $isEdit) required @endif
-            class="mt-2 block w-full text-sm text-stone file:me-3 file:rounded-lg file:border-0 file:bg-mist file:px-3 file:py-2 file:text-sm file:font-semibold file:text-ink hover:file:bg-forest/10"
-        >
-        <x-input-error :messages="$errors->get('images')" class="mt-2" />
-        <x-input-error :messages="collect($errors->get('images.*'))->flatten()->all()" class="mt-2" />
-
-        <input type="hidden" name="primary_image_index" :value="primaryIndex">
-
-        <div x-show="previews.length" class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <template x-for="(preview, index) in previews" :key="preview">
-                <button type="button" @click="primaryIndex = index" class="relative overflow-hidden rounded-xl border-2" :class="primaryIndex === index ? 'border-forest' : 'border-transparent'">
-                    <img :src="preview" alt="" class="aspect-square w-full object-cover">
-                    <span x-show="primaryIndex === index" class="absolute inset-x-0 bottom-0 bg-forest/90 px-2 py-1 text-center text-xs font-semibold text-white">{{ __('listings.fields.primary') }}</span>
-                </button>
-            </template>
+    <section class="card overflow-hidden">
+        <div class="flex items-center gap-3 border-b border-slate-100 px-5 py-4 sm:px-6">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-forest/10 text-[11px] font-bold text-forest">03</span>
+            <div>
+                <h2 class="font-display text-base font-bold text-ink">{{ __('listings.fields.price') }}</h2>
+                <p class="mt-0.5 text-xs text-stone">{{ __('listings.fields.purchase_year') }} &middot; {{ __('listings.fields.reason_for_selling') }}</p>
+            </div>
         </div>
-    </div>
+
+        <div class="card-pad space-y-5">
+            <div class="grid gap-5 sm:grid-cols-2">
+                <div>
+                    <x-input-label for="price" :value="__('listings.fields.price')" />
+                    <x-text-input id="price" name="price" type="number" step="0.01" min="1" class="input mt-2" :value="old('price', $item->price ?? '')" required />
+                    <x-input-error :messages="$errors->get('price')" class="mt-2" />
+                    <label class="mt-3 inline-flex items-center gap-2.5 rounded-lg border border-slate-200/80 bg-slate-50/70 px-3 py-2 text-sm text-ink">
+                        <input type="checkbox" name="is_negotiable" value="1" class="rounded border-slate-300 text-forest focus:ring-forest-soft/40" @checked(old('is_negotiable', $item->is_negotiable ?? false))>
+                        {{ __('listings.fields.negotiable') }}
+                    </label>
+                </div>
+
+                <div>
+                    <x-input-label for="purchase_year" :value="__('listings.fields.purchase_year')" />
+                    <x-text-input id="purchase_year" name="purchase_year" type="number" min="1970" max="{{ date('Y') }}" class="input mt-2" :value="old('purchase_year', $item->purchase_year ?? '')" />
+                    <x-input-error :messages="$errors->get('purchase_year')" class="mt-2" />
+                </div>
+            </div>
+
+            <div>
+                <x-input-label for="reason_for_selling" :value="__('listings.fields.reason_for_selling')" />
+                <x-text-input id="reason_for_selling" name="reason_for_selling" type="text" class="input mt-2" :value="old('reason_for_selling', $item->reason_for_selling ?? '')" maxlength="500" />
+                <x-input-error :messages="$errors->get('reason_for_selling')" class="mt-2" />
+            </div>
+        </div>
+    </section>
+
+    <section x-show="schema.length" x-cloak class="card overflow-hidden">
+        <div class="flex items-center gap-3 border-b border-slate-100 px-5 py-4 sm:px-6">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-forest/10 text-[11px] font-bold text-forest">04</span>
+            <div>
+                <h2 class="font-display text-base font-bold text-ink">{{ __('listings.fields.attributes') }}</h2>
+                <p class="mt-0.5 text-xs text-stone">{{ __('listings.help.category_attributes') }}</p>
+            </div>
+        </div>
+
+        <div class="card-pad">
+            <p class="text-sm text-stone">{{ __('listings.help.category_attributes') }}</p>
+            <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                <template x-for="field in schema" :key="field.key">
+                    <div>
+                        <label class="field-label" :for="'attr_'+field.key" x-text="labels[field.key] || field.key"></label>
+                        <input
+                            :id="'attr_'+field.key"
+                            :name="'attributes['+field.key+']'"
+                            :type="field.type === 'integer' || field.type === 'numeric' ? 'number' : 'text'"
+                            class="input mt-2"
+                            x-model="attributes[field.key]"
+                        >
+                    </div>
+                </template>
+            </div>
+            <x-input-error :messages="$errors->get('attributes')" class="mt-3" />
+            <x-input-error :messages="collect($errors->get('attributes.*'))->flatten()->all()" class="mt-2" />
+        </div>
+    </section>
+
+    <section class="card overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4 sm:px-6">
+            <div class="flex items-center gap-3">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-forest/10 text-[11px] font-bold text-forest">05</span>
+                <div>
+                    <h2 class="font-display text-base font-bold text-ink">{{ __('listings.fields.images') }}</h2>
+                    <p class="mt-0.5 text-xs text-stone">{{ __('listings.help.images', ['max' => $maxImages]) }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-pad">
+            <x-input-label for="images" :value="__('listings.fields.images')" />
+            <p class="mt-1 text-sm text-stone">{{ __('listings.help.images', ['max' => $maxImages]) }}</p>
+            <input
+                id="images"
+                name="images[]"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                multiple
+                @change="onImagesSelected($event)"
+                @if (! $isEdit) required @endif
+                class="input mt-3 text-xs file:me-3 file:rounded-lg file:border-0 file:bg-forest file:px-3 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-forest-deep"
+            >
+            <x-input-error :messages="$errors->get('images')" class="mt-2" />
+            <x-input-error :messages="collect($errors->get('images.*'))->flatten()->all()" class="mt-2" />
+
+            <input type="hidden" name="primary_image_index" :value="primaryIndex">
+
+            <div x-show="previews.length" class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <template x-for="(preview, index) in previews" :key="preview">
+                    <button type="button" @click="primaryIndex = index" class="relative overflow-hidden rounded-xl border-2 bg-fog" :class="primaryIndex === index ? 'border-forest shadow-soft' : 'border-transparent'">
+                        <img :src="preview" alt="" class="aspect-square w-full object-cover">
+                        <span x-show="primaryIndex === index" class="absolute inset-x-0 bottom-0 bg-forest/90 px-2 py-1 text-center text-xs font-semibold text-white">{{ __('listings.fields.primary') }}</span>
+                    </button>
+                </template>
+            </div>
+        </div>
+    </section>
 </div>
 
 <script>

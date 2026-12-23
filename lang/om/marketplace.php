@@ -39,6 +39,9 @@ return [
         'latest_eyebrow' => 'Haaraa dhufe',
         'latest_title' => 'Tarreeffamoota dhiyoo',
         'latest_subtitle' => "Gurgurtoota Adaamaa irraa tarreeffamoota mirkanaa'an haaraa.",
+        'posted_eyebrow' => 'Haaraa maxxanfame',
+        'posted_title' => 'Meeshaalee maxxanfaman',
+        'posted_subtitle' => "Meeshaalee haaraa gurgurtoota Adaamaa irraa mirkanaa'an.",
         'empty_title' => 'Amma yoo xiqqaate tarreeffamni hin jiru',
         'empty_body' => "Gurgurtoonni maxxansuu yeroo jalqaban tarreeffamni mirkanaa'e asitti mul'ata.",
         'empty_cta' => 'Gabaatti makaa',
@@ -83,6 +86,7 @@ return [
         'sort_price_asc' => 'Gatii: xiqqaa irraa guddaatti',
         'sort_price_desc' => 'Gatii: guddaa irraa xiqqaatti',
         'apply' => 'Filannoo hojiirra oolchi',
+        'toggle' => 'Filannoo',
         'reset' => "Irra deebi'ii jalqabi",
     ],
 

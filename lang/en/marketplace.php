@@ -39,6 +39,9 @@ return [
         'latest_eyebrow' => 'Just in',
         'latest_title' => 'Latest listings',
         'latest_subtitle' => 'Fresh approved listings from sellers across Adama.',
+        'posted_eyebrow' => 'Freshly posted',
+        'posted_title' => 'Posted items',
+        'posted_subtitle' => 'The newest approved items from sellers across Adama.',
         'empty_title' => 'No listings yet',
         'empty_body' => 'Approved listings will appear here as soon as sellers start posting.',
         'empty_cta' => 'Join the market',
@@ -83,7 +86,10 @@ return [
         'sort_price_asc' => 'Price: low to high',
         'sort_price_desc' => 'Price: high to low',
         'apply' => 'Apply filters',
-        'reset' => 'Reset',
+        'toggle' => 'More filters',
+        'hide' => 'Hide filters',
+        'active' => 'Active filters',
+        'reset' => 'Clear all',
     ],
 
     'results' => [

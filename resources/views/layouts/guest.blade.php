@@ -9,22 +9,21 @@
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans text-ink antialiased surface-auth {{ app()->getLocale() === 'am' ? 'font-ethiopic' : '' }}">
-        <div class="relative min-h-screen overflow-hidden">
-            <div class="pointer-events-none absolute inset-0 pattern-weave opacity-40"></div>
+    <body class="font-sans text-ink antialiased {{ app()->getLocale() === 'am' ? 'font-ethiopic' : '' }}">
+        <div class="relative flex min-h-screen flex-col overflow-hidden bg-fog">
+            <div class="pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-white to-transparent"></div>
+            <div class="pointer-events-none absolute left-1/2 top-[-8rem] h-72 w-[36rem] -translate-x-1/2 rounded-full bg-forest/10 blur-3xl"></div>
 
-            <div class="relative mx-auto flex min-h-screen max-w-7xl flex-col px-4 py-6 sm:px-6 lg:px-8">
-                <div class="flex items-center justify-between gap-4">
-                    <a href="{{ route('home') }}" class="transition opacity-95 hover:opacity-100">
-                        <x-application-logo />
-                    </a>
-                </div>
+            <header class="relative z-10 flex items-center justify-between px-5 py-5 sm:px-8">
+                <a href="{{ route('home') }}" class="inline-flex items-center transition hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-soft/40" aria-label="{{ config('app.name', 'Adama Second-Hand Market') }}">
+                    <x-application-logo class="[&_svg]:h-7 [&_svg]:w-7 [&_span]:text-base" />
+                </a>
+            </header>
 
-                <div class="flex flex-1 flex-col items-center justify-center py-10 sm:py-14">
-                    <div class="w-full max-w-md animate-fade-up rounded-panel border border-forest/10 bg-white/90 p-6 shadow-panel backdrop-blur-sm sm:p-8">
-                        {{ $slot }}
-                    </div>
-                </div>
+            <div class="relative z-10 flex flex-1 items-center justify-center px-4 pb-10 pt-4 sm:px-6">
+                <main class="w-full max-w-[28rem] animate-fade-up rounded-[1.25rem] border border-slate-200/80 bg-white p-6 shadow-panel sm:p-8">
+                    {{ $slot }}
+                </main>
             </div>
         </div>
     </body>

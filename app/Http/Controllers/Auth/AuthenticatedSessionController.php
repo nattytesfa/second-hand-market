@@ -41,7 +41,7 @@ class AuthenticatedSessionController extends Controller
             return redirect()->route('otp.create')->with('status', $status);
         }
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        return redirect()->intended(route($user->landingRoute(), absolute: false));
     }
 
     public function destroy(Request $request)

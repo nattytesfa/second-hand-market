@@ -161,17 +161,20 @@ class MarketplaceBrowsingTest extends TestCase
             ->assertDontSeeText($wildcardTrap->title);
     }
 
-    public function test_search_length_is_validated(): void
+    public function test_search_length_is_handled_gracefully(): void
     {
-        $this->listing(['title' => 'A normal listing']);
+        $listing = $this->listing(['title' => 'A normal listing']);
 
+        // Too-short input is ignored so users are not bounced back (e.g. from home search).
         $this->get(route('marketplace.index', ['q' => 'a']))
-            ->assertRedirect()
-            ->assertSessionHasErrors('q');
+            ->assertOk()
+            ->assertSeeText($listing->title)
+            ->assertDontSeeText(__('marketplace.errors.search_min'));
 
+        // Overly long input is safely truncated instead of causing a validation redirect.
         $this->get(route('marketplace.index', ['q' => str_repeat('a', 101)]))
-            ->assertRedirect()
-            ->assertSessionHasErrors('q');
+            ->assertOk()
+            ->assertDontSeeText(__('marketplace.errors.search_max'));
     }
 
     public function test_category_and_subcategory_filters(): void

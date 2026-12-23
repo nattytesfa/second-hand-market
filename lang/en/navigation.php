@@ -3,6 +3,7 @@
 return [
     'home' => 'Home',
     'dashboard' => 'Dashboard',
+    'account' => 'Account',
     'my_listings' => 'My Listings',
     'favorites' => 'Favorites',
     'inbox' => 'Inbox',

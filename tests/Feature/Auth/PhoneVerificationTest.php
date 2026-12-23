@@ -43,7 +43,7 @@ class PhoneVerificationTest extends TestCase
         $code = $this->sms->codeFor($user->phone);
 
         $this->actingAs($user)->post('/verify-phone', ['code' => $code])
-            ->assertRedirect(route('dashboard', absolute: false));
+            ->assertRedirect(route('home', absolute: false));
 
         $this->assertNotNull($user->fresh()->phone_verified_at);
         $this->assertNotNull(PhoneVerification::wherePhone($user->phone)->firstOrFail()->consumed_at);

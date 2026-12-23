@@ -39,6 +39,9 @@ return [
         'latest_eyebrow' => 'አዲስ የገባ',
         'latest_title' => 'የቅርብ ጊዜ ማስታወቂያዎች',
         'latest_subtitle' => 'ከአዳማ ሻጮች አዲስ የተፈቀዱ ማስታወቂያዎች።',
+        'posted_eyebrow' => 'አዲስ የተለጠፈ',
+        'posted_title' => 'የተለጠፉ ዕቃዎች',
+        'posted_subtitle' => 'ከአዳማ ሻጮች አዲስ የተፈቀዱ ዕቃዎች።',
         'empty_title' => 'እስካሁን ማስታወቂያ የለም',
         'empty_body' => 'ሻጮች ማስታወቂያ ማስገባት ሲጀምሩ የተፈቀዱ ማስታወቂያዎች እዚህ ይታያሉ።',
         'empty_cta' => 'ገበያውን ይቀላቀሉ',
@@ -83,7 +86,10 @@ return [
         'sort_price_asc' => 'ዋጋ፦ ከዝቅተኛ ወደ ከፍተኛ',
         'sort_price_desc' => 'ዋጋ፦ ከከፍተኛ ወደ ዝቅተኛ',
         'apply' => 'ማጣሪያዎችን ተግብር',
-        'reset' => 'እንደገና አስጀምር',
+        'toggle' => 'ተጨማሪ ማጣሪያዎች',
+        'hide' => 'ማጣሪያዎችን ደብቅ',
+        'active' => 'የተመረጡ ማጣሪያዎች',
+        'reset' => 'ሁሉንም አጽዳ',
     ],
 
     'results' => [

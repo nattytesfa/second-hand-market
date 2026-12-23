@@ -30,7 +30,7 @@ $width = match ($width) {
             class="absolute z-[60] mt-2.5 {{ $width }} {{ $alignmentClasses }}"
             style="display: none;"
             @click="open = false">
-        <div class="overflow-hidden rounded-2xl border border-forest/15 bg-white shadow-[0_16px_40px_-18px_rgba(15,61,52,0.45)] {{ $contentClasses }}">
+        <div class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white/95 shadow-panel ring-1 ring-slate-900/[0.03] backdrop-blur-sm {{ $contentClasses }}">
             {{ $content }}
         </div>
     </div>

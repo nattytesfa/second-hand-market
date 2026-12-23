@@ -20,6 +20,8 @@ class BrowseListingsRequest extends FormRequest
         }
 
         if (! is_string($search)) {
+            $this->merge(['q' => null]);
+
             return;
         }
 
@@ -27,7 +29,27 @@ class BrowseListingsRequest extends FormRequest
         $search = (string) preg_replace('/[\x00-\x1F\x7F]+/u', ' ', $search);
         $search = trim((string) preg_replace('/\s+/u', ' ', $search));
 
-        $this->merge(['q' => $search === '' ? null : $search]);
+        if ($search === '') {
+            $this->merge(['q' => null]);
+
+            return;
+        }
+
+        $length = mb_strlen($search);
+
+        // Ignore too-short input instead of bouncing the user back to the
+        // referring page (e.g. home) with a validation error.
+        if ($length < 2) {
+            $this->merge(['q' => null]);
+
+            return;
+        }
+
+        if ($length > 100) {
+            $search = mb_substr($search, 0, 100);
+        }
+
+        $this->merge(['q' => $search]);
     }
 
     /**

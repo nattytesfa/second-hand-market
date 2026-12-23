@@ -1,44 +1,145 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-    --color-ink: #14201c;
-    --color-forest: #0f3d34;
-    --color-forest-deep: #0a2a24;
-    --color-leaf: #1f6b58;
-    --color-mist: #e8efec;
-    --color-fog: #f3f7f5;
-    --color-saffron: #c9920a;
-    --color-saffron-bright: #e0a912;
-    --color-stone: #5c6b65;
-    --font-display: 'Syne', 'Noto Sans Ethiopic', ui-sans-serif, system-ui, sans-serif;
-    --font-body: 'DM Sans', 'Noto Sans Ethiopic', ui-sans-serif, system-ui, sans-serif;
+    --color-ink: #0b1220;
+    --color-forest: #2563eb;
+    --color-forest-deep: #1d4ed8;
+    --color-forest-soft: #3b82f6;
+    --color-mist: #eef2f7;
+    --color-fog: #f6f7fb;
+    --color-saffron: #f59e0b;
+    --color-saffron-bright: #fbbf24;
+    --color-stone: #667085;
+    --font-display: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Inter', 'Noto Sans Ethiopic', ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
     html {
         scroll-behavior: smooth;
+        -webkit-tap-highlight-color: transparent;
     }
 
     body {
         color: var(--color-ink);
         background-color: var(--color-fog);
         font-family: var(--font-body);
+        font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
     }
 
     ::selection {
-        background-color: color-mix(in srgb, var(--color-leaf) 28%, white);
+        background-color: color-mix(in srgb, var(--color-forest) 18%, white);
         color: var(--color-forest-deep);
+    }
+
+    h1, h2, h3, h4 {
+        letter-spacing: -0.02em;
+    }
+}
+
+@layer components {
+    /* ---------- Buttons ---------- */
+    .btn-primary,
+    .btn-secondary,
+    .btn-ghost,
+    .btn-danger {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    .btn-primary {
+        @apply bg-forest text-white shadow-sm hover:bg-forest-deep focus-visible:ring-forest/40;
+    }
+
+    .btn-secondary {
+        @apply border border-slate-300/80 bg-white text-ink shadow-sm hover:border-slate-400/70 hover:bg-slate-50 focus-visible:ring-slate-300;
+    }
+
+    .btn-ghost {
+        @apply text-stone hover:bg-slate-100 hover:text-ink focus-visible:ring-slate-300;
+    }
+
+    .btn-danger {
+        @apply bg-red-600 text-white shadow-sm hover:bg-red-700 focus-visible:ring-red-300;
+    }
+
+    /* ---------- Surfaces ---------- */
+    .card {
+        @apply rounded-2xl border border-slate-200/80 bg-white shadow-soft;
+    }
+
+    .card-hover {
+        @apply transition duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-panel;
+    }
+
+    .card-pad {
+        @apply p-5 sm:p-6;
+    }
+
+    /* ---------- Forms ---------- */
+    .input {
+        @apply block w-full rounded-xl border border-slate-300/80 bg-white px-3.5 py-2.5 text-sm text-ink shadow-sm transition placeholder:text-stone-light focus:border-forest-soft focus:outline-none focus:ring-2 focus:ring-forest/15;
+    }
+
+    .input-sm {
+        @apply block w-full rounded-lg border border-slate-300/80 bg-white px-3 py-2 text-sm text-ink shadow-sm transition placeholder:text-stone-light focus:border-forest-soft focus:outline-none focus:ring-2 focus:ring-forest/15;
+    }
+
+    .field-label {
+        @apply block text-sm font-medium text-slate-700;
+    }
+
+    /* ---------- Typography ---------- */
+    .eyebrow {
+        @apply text-[11px] font-bold uppercase tracking-[0.18em] text-forest;
+    }
+
+    .display-title {
+        @apply font-display font-bold tracking-tight text-ink;
+    }
+
+    /* ---------- Badges & chips ---------- */
+    .badge {
+        @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold;
+    }
+
+    .chip {
+        @apply inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone;
+    }
+
+    /* ---------- Tables ---------- */
+    .data-table {
+        @apply min-w-full divide-y divide-slate-200 text-sm;
+    }
+
+    .data-table thead {
+        @apply bg-slate-50 text-left text-[11px] font-semibold uppercase tracking-wider text-stone;
+    }
+
+    .data-table th {
+        @apply whitespace-nowrap px-4 py-3;
+    }
+
+    .data-table td {
+        @apply px-4 py-3.5 align-middle;
+    }
+
+    .data-table tbody {
+        @apply divide-y divide-slate-100;
+    }
+
+    .data-table tbody tr {
+        @apply transition hover:bg-slate-50/80;
     }
 }
 
 /* Ethiopic glyphs fall back to Noto Sans Ethiopic wherever they appear, even
    on English/Afaan Oromo pages containing Amharic user-generated names. */
 .font-ethiopic {
-    font-family: 'Noto Sans Ethiopic', 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    font-family: 'Noto Sans Ethiopic', 'Inter', ui-sans-serif, system-ui, sans-serif;
 }
 
 .font-display {
@@ -47,32 +148,33 @@
 
 .surface-mist {
     background:
-        radial-gradient(ellipse 80% 50% at 10% -10%, rgba(31, 107, 88, 0.12), transparent 55%),
-        radial-gradient(ellipse 60% 40% at 100% 0%, rgba(201, 146, 10, 0.08), transparent 50%),
-        linear-gradient(180deg, var(--color-fog) 0%, var(--color-mist) 100%);
+        radial-gradient(ellipse 60% 45% at 50% -20%, rgba(37, 99, 235, 0.06), transparent 60%),
+        linear-gradient(180deg, var(--color-fog) 0%, #f1f4f9 100%);
 }
 
 .surface-auth {
     background:
-        radial-gradient(ellipse 70% 45% at 0% 0%, rgba(31, 107, 88, 0.16), transparent 55%),
-        radial-gradient(ellipse 50% 35% at 100% 100%, rgba(201, 146, 10, 0.1), transparent 50%),
-        linear-gradient(160deg, #dfeae5 0%, var(--color-fog) 45%, #eef3f0 100%);
+        radial-gradient(ellipse 60% 40% at 15% 0%, rgba(37, 99, 235, 0.08), transparent 55%),
+        linear-gradient(180deg, #fbfcfe 0%, #f3f6fa 100%);
 }
 
+/* Fine grid used behind hero and dark brand panels. */
 .pattern-weave {
     background-image:
-        linear-gradient(135deg, rgba(20, 32, 28, 0.04) 25%, transparent 25%),
-        linear-gradient(225deg, rgba(20, 32, 28, 0.04) 25%, transparent 25%),
-        linear-gradient(45deg, rgba(20, 32, 28, 0.04) 25%, transparent 25%),
-        linear-gradient(315deg, rgba(20, 32, 28, 0.04) 25%, transparent 25%);
-    background-size: 18px 18px;
-    background-position: 0 0, 9px 0, 9px -9px, 0 9px;
+        linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+.pattern-dots {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+    background-size: 22px 22px;
 }
 
 @keyframes fade-up {
     from {
         opacity: 0;
-        transform: translateY(18px);
+        transform: translateY(16px);
     }
     to {
         opacity: 1;
@@ -102,10 +204,10 @@
     animation: drift 22s ease-in-out infinite;
 }
 
-.delay-1 { animation-delay: 0.12s; }
-.delay-2 { animation-delay: 0.24s; }
-.delay-3 { animation-delay: 0.36s; }
-.delay-4 { animation-delay: 0.48s; }
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
 
 [x-cloak] {
     display: none !important;

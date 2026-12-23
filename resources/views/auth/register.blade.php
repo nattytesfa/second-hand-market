@@ -1,10 +1,9 @@
 <x-guest-layout>
-    <div class="mb-6">
-        <h1 class="font-display text-2xl font-bold text-ink">{{ __('registration.submit') }}</h1>
-        <p class="mt-1 text-sm text-stone">{{ __('messages.cta_join') }}</p>
+    <div class="mb-7">
+        <h1 class="display-title text-[1.9rem] leading-tight sm:text-[2rem]">{{ __('registration.submit') }}</h1>
     </div>
 
-    <form method="POST" action="{{ route('register') }}" class="space-y-4">
+    <form method="POST" action="{{ route('register') }}" class="space-y-5">
         @csrf
 
         <div>
@@ -34,14 +33,14 @@
             <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
         </div>
 
-        <div class="pt-2">
-            <x-primary-button class="w-full">
+        <div class="pt-1">
+            <x-primary-button class="w-full py-3">
                 {{ __('registration.submit') }}
             </x-primary-button>
         </div>
 
-        <p class="pt-1 text-center text-sm text-stone">
-            <a class="font-semibold text-forest transition hover:text-forest-deep" href="{{ route('login') }}">
+        <p class="border-t border-slate-200/80 pt-5 text-center text-sm text-stone">
+            <a class="font-semibold text-forest transition hover:text-forest-deep focus:outline-none focus-visible:underline" href="{{ route('login') }}">
                 {{ __('registration.already_registered') }}
             </a>
         </p>

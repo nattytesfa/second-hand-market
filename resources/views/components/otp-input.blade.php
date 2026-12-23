@@ -66,7 +66,7 @@
 >
     <input type="hidden" name="{{ $name }}" id="{{ $id }}" :value="code" autocomplete="one-time-code">
 
-    <div class="flex justify-center gap-2 sm:gap-2.5" role="group" aria-label="{{ __('phone.code_label') }}" @paste="onPaste($event)">
+    <div class="flex justify-center gap-2 sm:gap-3" role="group" aria-label="{{ __('phone.code_label') }}" @paste="onPaste($event)">
         @for ($i = 0; $i < $length; $i++)
             <input
                 type="text"
@@ -80,7 +80,7 @@
                 @keydown="onKeydown({{ $i }}, $event)"
                 @focus="$event.target.select()"
                 aria-label="{{ __('phone.code_label') }} {{ $i + 1 }}"
-                class="h-14 w-11 rounded-xl border border-forest/20 bg-fog text-center font-display text-2xl font-bold text-ink shadow-sm transition focus:border-forest-soft focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest-soft/30 sm:h-16 sm:w-12 sm:text-[1.75rem]"
+                class="h-14 w-10 rounded-xl border border-slate-300/80 bg-white text-center font-display text-2xl font-bold text-ink shadow-sm transition hover:border-forest/40 focus:border-forest-soft focus:bg-white focus:outline-none focus:ring-4 focus:ring-forest/10 sm:h-16 sm:w-12 sm:text-[1.75rem]"
             >
         @endfor
     </div>

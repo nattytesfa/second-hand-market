@@ -1,76 +1,103 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-display text-2xl font-bold leading-tight text-ink">
-            {{ __('profile.title') }}
-        </h2>
+        <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+                <p class="eyebrow">{{ __('navigation.profile') }}</p>
+                <h2 class="display-title mt-1.5 text-2xl leading-tight sm:text-[1.75rem]">{{ __('profile.title') }}</h2>
+                <p class="mt-1.5 max-w-2xl text-sm leading-relaxed text-stone">{{ __('profile.account_information') }}</p>
+            </div>
+            <a href="{{ route('dashboard') }}" class="btn-ghost">{{ __('navigation.dashboard') }}</a>
+        </div>
     </x-slot>
 
-    <div class="py-10 sm:py-12">
-        <div class="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
-            <x-auth-session-status class="mb-4" :status="session('status')" />
+    <div class="space-y-5">
+        <x-auth-session-status :status="session('status')" />
 
-            <div class="overflow-hidden rounded-panel border border-forest/10 bg-white/90 p-6 shadow-soft sm:p-8">
-                <h3 class="font-display text-lg font-bold text-ink">{{ __('profile.account_information') }}</h3>
+        <div class="grid items-start gap-6 xl:grid-cols-[20rem_minmax(0,1fr)]">
+            <aside class="space-y-4">
+                <section class="card card-pad animate-fade-up text-center">
+                    <x-user-avatar :user="$user" size="3xl" ring="ring-4 ring-slate-100" class="mx-auto" />
 
-                <div class="mt-5 flex items-center gap-4">
-                    @if ($user->avatar_url)
-                        <img src="{{ $user->avatar_url }}" alt="{{ __('profile.avatar') }}" class="h-16 w-16 rounded-2xl object-cover ring-2 ring-forest/10">
-                    @else
-                        <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-forest text-xl font-bold text-white">
-                            {{ strtoupper(substr($user->name, 0, 1)) }}
-                        </div>
-                    @endif
+                    <h3 class="mt-4 break-words font-display text-lg font-bold text-ink">{{ $user->name }}</h3>
+                    <p class="mt-1 text-sm text-stone">{{ $user->phone }}</p>
 
-                    <div>
-                        <div class="font-semibold text-ink">{{ $user->name }}</div>
-                        <div class="mt-0.5 text-sm text-stone">{{ $user->phone }}</div>
-                        <div class="mt-2 flex flex-wrap gap-2 text-xs font-medium">
-                            <span class="rounded-lg px-2.5 py-1 {{ $user->isPhoneVerified() ? 'bg-forest/10 text-forest' : 'bg-saffron/15 text-saffron' }}">
-                                {{ __('profile.phone_verification') }}:
+                    <div class="mt-4 flex flex-wrap justify-center gap-2">
+                        <span class="badge {{ $user->isPhoneVerified() ? 'bg-forest/10 text-forest' : 'bg-amber-50 text-amber-700' }}">
+                            <span class="h-1.5 w-1.5 rounded-full {{ $user->isPhoneVerified() ? 'bg-forest' : 'bg-amber-500' }}"></span>
+                            {{ __('profile.phone_verification') }}:
+                            {{ $user->isPhoneVerified() ? __('profile.verified') : __('profile.not_verified') }}
+                        </span>
+                        <span class="badge bg-slate-100 text-slate-600">
+                            {{ __('profile.account_status') }}: {{ __('profile.status.'.$user->status) }}
+                        </span>
+                    </div>
+                </section>
+
+                <section class="card card-pad animate-fade-up delay-1">
+                    <p class="eyebrow">{{ __('profile.phone_verification') }}</p>
+                    <div class="mt-3 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="truncate text-sm font-semibold text-ink">{{ $user->phone }}</p>
+                            <p class="mt-0.5 text-xs text-stone">
                                 {{ $user->isPhoneVerified() ? __('profile.verified') : __('profile.not_verified') }}
-                            </span>
-                            <span class="rounded-lg bg-mist px-2.5 py-1 text-stone">
-                                {{ __('profile.account_status') }}: {{ __('profile.status.'.$user->status) }}
-                            </span>
+                            </p>
+                        </div>
+                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl {{ $user->isPhoneVerified() ? 'bg-forest/10 text-forest' : 'bg-amber-50 text-amber-600' }}">
+                            <svg class="h-4.5 w-4.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 0 0 6 3.75v16.5a2.25 2.25 0 0 0 2.25 2.25h7.5A2.25 2.25 0 0 0 18 20.25V3.75a2.25 2.25 0 0 0-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 8.25h3m-3 3.75h3" />
+                            </svg>
+                        </span>
+                    </div>
+
+                    @unless ($user->isPhoneVerified())
+                        <p class="mt-3 text-xs leading-relaxed text-stone">{{ __('phone.instructions') }}</p>
+                        <a href="{{ route('otp.create') }}" class="btn-primary mt-4 w-full">{{ __('navigation.verify_phone') }}</a>
+                    @endunless
+                </section>
+            </aside>
+
+            <div class="space-y-6">
+                <section class="card animate-fade-up delay-1">
+                    <div class="border-b border-slate-100 px-5 py-4 sm:px-6">
+                        <h3 class="font-display text-base font-bold text-ink">{{ __('profile.update') }}</h3>
+                        <p class="mt-0.5 text-xs text-stone">{{ __('profile.account_information') }}</p>
+                    </div>
+
+                    <form method="POST" action="{{ route('profile.update') }}" enctype="multipart/form-data" class="card-pad space-y-5">
+                        @csrf
+                        @method('PATCH')
+
+                        <div>
+                            <x-input-label for="name" :value="__('profile.name')" />
+                            <x-text-input id="name" name="name" type="text" class="input mt-2" :value="old('name', $user->name)" required autocomplete="name" />
+                            <x-input-error :messages="$errors->get('name')" class="mt-2" />
+                        </div>
+
+                        <div>
+                            <x-input-label for="avatar" :value="__('profile.avatar_help')" />
+                            <input id="avatar" name="avatar" type="file" accept="image/jpeg,image/png,image/webp" class="input mt-2 text-xs file:me-3 file:rounded-lg file:border-0 file:bg-forest file:px-3 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-forest-deep">
+                            <x-input-error :messages="$errors->get('avatar')" class="mt-2" />
+                        </div>
+
+                        <div class="border-t border-slate-100 pt-5">
+                            <x-primary-button>{{ __('profile.save') }}</x-primary-button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="card animate-fade-up delay-2">
+                    <div class="border-b border-slate-100 px-5 py-4 sm:px-6">
+                        <h3 class="font-display text-base font-bold text-ink">{{ __('profile.settings') }}</h3>
+                        <p class="mt-0.5 text-xs text-stone">{{ __('profile.language_help') }}</p>
+                    </div>
+
+                    <div class="card-pad">
+                        <x-input-label :value="__('navigation.language')" />
+                        <div class="mt-2.5">
+                            <x-locale-switcher />
                         </div>
                     </div>
-                </div>
-            </div>
-
-            <div class="overflow-hidden rounded-panel border border-forest/10 bg-white/90 shadow-soft">
-                <form method="POST" action="{{ route('profile.update') }}" enctype="multipart/form-data" class="p-6 sm:p-8">
-                    @csrf
-                    @method('PATCH')
-
-                    <h3 class="font-display text-lg font-bold text-ink">{{ __('profile.update') }}</h3>
-
-                    <div class="mt-5">
-                        <x-input-label for="name" :value="__('profile.name')" />
-                        <x-text-input id="name" name="name" type="text" class="mt-1.5 block w-full" :value="old('name', $user->name)" required autocomplete="name" />
-                        <x-input-error :messages="$errors->get('name')" class="mt-2" />
-                    </div>
-
-                    <div class="mt-4">
-                        <x-input-label for="avatar" :value="__('profile.avatar_help')" />
-                        <input id="avatar" name="avatar" type="file" accept="image/jpeg,image/png,image/webp" class="mt-1.5 block w-full text-sm text-stone file:me-3 file:rounded-lg file:border-0 file:bg-mist file:px-3 file:py-2 file:text-sm file:font-semibold file:text-ink hover:file:bg-forest/10">
-                        <x-input-error :messages="$errors->get('avatar')" class="mt-2" />
-                    </div>
-
-                    <div class="mt-6">
-                        <x-primary-button>{{ __('profile.save') }}</x-primary-button>
-                    </div>
-                </form>
-            </div>
-
-            <div class="overflow-hidden rounded-panel border border-forest/10 bg-white/90 p-6 shadow-soft sm:p-8">
-                <h3 class="font-display text-lg font-bold text-ink">{{ __('profile.settings') }}</h3>
-                <p class="mt-1 text-sm text-stone">{{ __('profile.language_help') }}</p>
-                <div class="mt-4">
-                    <x-input-label :value="__('navigation.language')" />
-                    <div class="mt-2">
-                        <x-locale-switcher />
-                    </div>
-                </div>
+                </section>
             </div>
         </div>
     </div>

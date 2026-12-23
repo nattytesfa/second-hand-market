@@ -1,26 +1,52 @@
 <x-app-layout>
-    <x-slot name="header">
-        <div>
-            <p class="text-sm font-medium uppercase tracking-wider text-forest-soft">{{ __('listings.new_listing') }}</p>
-            <h2 class="mt-1 font-display text-2xl font-bold leading-tight text-ink">{{ __('listings.create') }}</h2>
-        </div>
-    </x-slot>
+    <form method="POST" action="{{ route('listings.store') }}" enctype="multipart/form-data" class="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
+        @csrf
 
-    <div class="py-10 sm:py-12">
-        <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-            <p class="mb-6 text-sm text-stone">{{ __('listings.pending_notice') }}</p>
+        <div class="min-w-0 space-y-6">
+            @include('listings.partials.form')
 
-            <div class="overflow-hidden rounded-panel border border-forest/10 bg-white/90 p-6 shadow-soft sm:p-8">
-                <form method="POST" action="{{ route('listings.store') }}" enctype="multipart/form-data" class="space-y-8">
-                    @csrf
-                    @include('listings.partials.form')
-
-                    <div class="flex flex-wrap gap-3">
-                        <x-primary-button>{{ __('listings.save') }}</x-primary-button>
-                        <a href="{{ route('listings.index') }}" class="inline-flex items-center rounded-xl px-4 py-2.5 text-sm font-semibold text-stone hover:text-ink">{{ __('common.actions.cancel') }}</a>
-                    </div>
-                </form>
+            <div class="card card-pad flex flex-wrap items-center justify-between gap-3">
+                <p class="text-sm text-stone">{{ __('listings.pending_notice') }}</p>
+                <div class="flex flex-wrap items-center gap-3">
+                    <a href="{{ route('listings.index') }}" class="btn-ghost">{{ __('common.actions.cancel') }}</a>
+                    <x-primary-button>{{ __('listings.save') }}</x-primary-button>
+                </div>
             </div>
         </div>
-    </div>
+
+        <aside class="space-y-4 xl:sticky xl:top-24">
+            <section class="card card-pad">
+                <p class="eyebrow">{{ __('listings.details') }}</p>
+                <ol class="mt-4 space-y-4">
+                    @foreach ([
+                        ['number' => '01', 'label' => __('listings.fields.title')],
+                        ['number' => '02', 'label' => __('listings.fields.category')],
+                        ['number' => '03', 'label' => __('listings.fields.price')],
+                        ['number' => '04', 'label' => __('listings.fields.attributes')],
+                        ['number' => '05', 'label' => __('listings.fields.images')],
+                    ] as $step)
+                        <li class="flex items-center gap-3">
+                            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-forest/10 text-[11px] font-bold text-forest">{{ $step['number'] }}</span>
+                            <span class="text-sm font-medium text-ink">{{ $step['label'] }}</span>
+                        </li>
+                    @endforeach
+                </ol>
+            </section>
+
+            <section class="card card-pad space-y-4">
+                <div>
+                    <h3 class="font-display text-sm font-bold text-ink">{{ __('listings.fields.images') }}</h3>
+                    <p class="mt-1 text-xs leading-relaxed text-stone">{{ __('listings.help.images', ['max' => $maxImages]) }}</p>
+                </div>
+                <div class="border-t border-slate-100 pt-4">
+                    <h3 class="font-display text-sm font-bold text-ink">{{ __('listings.fields.attributes') }}</h3>
+                    <p class="mt-1 text-xs leading-relaxed text-stone">{{ __('listings.help.category_attributes') }}</p>
+                </div>
+                <div class="border-t border-slate-100 pt-4">
+                    <h3 class="font-display text-sm font-bold text-ink">{{ __('listings.fields.area') }}</h3>
+                    <p class="mt-1 text-xs leading-relaxed text-stone">{{ __('listings.help.area') }}</p>
+                </div>
+            </section>
+        </aside>
+    </form>
 </x-app-layout>

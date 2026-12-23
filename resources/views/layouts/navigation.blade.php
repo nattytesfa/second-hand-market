@@ -58,13 +58,7 @@
                 <x-dropdown align="right" width="64">
                     <x-slot name="trigger">
                         <button type="button" class="group inline-flex items-center gap-2 rounded-full py-1 pe-2 ps-1 text-sm font-medium text-ink transition hover:bg-mist focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-soft/40">
-                            @if (Auth::user()->avatar_url)
-                                <img src="{{ Auth::user()->avatar_url }}" alt="" class="h-9 w-9 rounded-full object-cover ring-2 ring-forest/10">
-                            @else
-                                <span class="flex h-9 w-9 items-center justify-center rounded-full bg-forest text-sm font-bold text-white ring-2 ring-forest/10">
-                                    {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
-                                </span>
-                            @endif
+                            <x-user-avatar :user="Auth::user()" size="md" ring="ring-2 ring-forest/10" />
                             <span class="hidden max-w-[7.5rem] truncate lg:inline">{{ Auth::user()->name }}</span>
                             <svg class="h-4 w-4 text-stone transition group-hover:text-ink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                 <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
@@ -73,9 +67,12 @@
                     </x-slot>
 
                     <x-slot name="content">
-                        <div class="mb-1.5 rounded-xl bg-fog px-3 py-3">
-                            <p class="truncate text-sm font-semibold text-ink">{{ Auth::user()->name }}</p>
-                            <p class="mt-0.5 truncate text-xs text-stone">{{ Auth::user()->phone }}</p>
+                        <div class="mb-1.5 flex items-center gap-3 rounded-xl bg-fog px-3 py-3">
+                            <x-user-avatar :user="Auth::user()" size="lg" ring="" />
+                            <div class="min-w-0">
+                                <p class="truncate text-sm font-semibold text-ink">{{ Auth::user()->name }}</p>
+                                <p class="mt-0.5 truncate text-xs text-stone">{{ Auth::user()->phone }}</p>
+                            </div>
                         </div>
 
                         <x-dropdown-link :href="route('profile.edit')">
@@ -163,9 +160,7 @@
 
         <div class="border-t border-forest/10 pb-3 pt-4">
             <div class="flex items-center gap-3 px-4">
-                <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-forest text-sm font-bold text-white">
-                    {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
-                </span>
+                <x-user-avatar :user="Auth::user()" size="md" ring="" />
                 <div>
                     <div class="text-base font-medium text-ink">{{ Auth::user()->name }}</div>
                     <div class="text-sm text-stone">{{ Auth::user()->phone }}</div>

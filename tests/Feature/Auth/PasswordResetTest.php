@@ -60,7 +60,7 @@ class PasswordResetTest extends TestCase
         $this->assertNull(session('password_reset_phone'));
 
         $this->post('/login', ['phone' => $user->phone, 'password' => 'new-password'])
-            ->assertRedirect(route('dashboard', absolute: false));
+            ->assertRedirect(route('home', absolute: false));
         $this->assertAuthenticated();
         $this->assertNotNull($service);
     }

@@ -12,33 +12,37 @@ export default {
     theme: {
         extend: {
             colors: {
-                ink: '#14201c',
+                ink: '#0b1220',
                 forest: {
-                    DEFAULT: '#0f3d34',
-                    deep: '#0a2a24',
-                    soft: '#1f6b58',
+                    DEFAULT: '#2563eb',
+                    deep: '#1d4ed8',
+                    soft: '#3b82f6',
                 },
-                mist: '#e8efec',
-                fog: '#f3f7f5',
+                mist: '#eef2f7',
+                fog: '#f6f7fb',
                 saffron: {
-                    DEFAULT: '#c9920a',
-                    bright: '#e0a912',
+                    DEFAULT: '#f59e0b',
+                    bright: '#fbbf24',
                 },
                 stone: {
-                    DEFAULT: '#5c6b65',
-                    light: '#8a9791',
+                    DEFAULT: '#667085',
+                    light: '#98a2b3',
                 },
             },
             fontFamily: {
-                sans: ['DM Sans', 'Noto Sans Ethiopic', ...defaultTheme.fontFamily.sans],
-                display: ['Syne', 'Noto Sans Ethiopic', ...defaultTheme.fontFamily.sans],
+                sans: ['Inter', 'Noto Sans Ethiopic', ...defaultTheme.fontFamily.sans],
+                display: ['Plus Jakarta Sans', 'Noto Sans Ethiopic', ...defaultTheme.fontFamily.sans],
             },
             boxShadow: {
-                panel: '0 18px 50px -28px rgba(15, 61, 52, 0.35)',
-                soft: '0 8px 24px -12px rgba(20, 32, 28, 0.18)',
+                soft: '0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.06)',
+                panel: '0 18px 48px -20px rgba(16, 24, 40, 0.22)',
+                lift: '0 32px 64px -32px rgba(11, 18, 32, 0.35)',
             },
             borderRadius: {
-                panel: '1.25rem',
+                panel: '1rem',
+            },
+            maxWidth: {
+                shell: '1240px',
             },
         },
     },

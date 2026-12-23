@@ -15,7 +15,7 @@ class PhoneVerificationController extends Controller
         $user = auth()->user();
 
         if ($user->isPhoneVerified()) {
-            return redirect()->route('dashboard');
+            return redirect()->route($user->landingRoute());
         }
 
         return view('auth.verify-otp', [
@@ -28,7 +28,7 @@ class PhoneVerificationController extends Controller
         $user = $request->user();
 
         if ($user->isPhoneVerified()) {
-            return redirect()->route('dashboard');
+            return redirect()->route($user->landingRoute());
         }
 
         if (! $verification->verify($user->phone, $request->string('code')->toString())) {
@@ -41,7 +41,7 @@ class PhoneVerificationController extends Controller
 
         $request->session()->regenerateToken();
 
-        return redirect()->intended(route('dashboard', absolute: false))
+        return redirect()->intended(route($user->landingRoute(), absolute: false))
             ->with('status', __('common.success.phone_verified'));
     }
 
@@ -50,7 +50,7 @@ class PhoneVerificationController extends Controller
         $user = auth()->user();
 
         if ($user->isPhoneVerified()) {
-            return redirect()->route('dashboard');
+            return redirect()->route($user->landingRoute());
         }
 
         try {

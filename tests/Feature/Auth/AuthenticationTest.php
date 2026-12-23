@@ -25,7 +25,19 @@ class AuthenticationTest extends TestCase
         ]);
 
         $this->assertAuthenticated();
-        $response->assertRedirect(route('dashboard', absolute: false));
+        $response->assertRedirect(route('home', absolute: false));
+    }
+
+    public function test_admins_are_sent_to_the_admin_dashboard_after_login(): void
+    {
+        $admin = User::factory()->admin()->create();
+
+        $this->post('/login', [
+            'phone' => $admin->phone,
+            'password' => 'password',
+        ])->assertRedirect(route('admin.dashboard', absolute: false));
+
+        $this->assertAuthenticatedAs($admin);
     }
 
     public function test_international_phone_format_can_be_used_to_log_in(): void
@@ -35,9 +47,24 @@ class AuthenticationTest extends TestCase
         $this->post('/login', [
             'phone' => '+251912345678',
             'password' => 'password',
-        ])->assertRedirect(route('dashboard', absolute: false));
+        ])->assertRedirect(route('home', absolute: false));
 
         $this->assertAuthenticatedAs($user);
+    }
+
+    public function test_authenticated_users_skip_the_login_screen(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->get('/login')
+            ->assertRedirect(route('home', absolute: false));
+
+        $admin = User::factory()->admin()->create();
+
+        $this->actingAs($admin)
+            ->get('/login')
+            ->assertRedirect(route('admin.dashboard', absolute: false));
     }
 
     public function test_users_can_not_authenticate_with_invalid_password(): void
@@ -83,7 +110,7 @@ class AuthenticationTest extends TestCase
         $this->post('/login', [
             'phone' => $user->phone,
             'password' => 'password',
-        ])->assertRedirect(route('dashboard', absolute: false));
+        ])->assertRedirect(route('home', absolute: false));
 
         $this->assertNotSame($sessionId, $this->app['session']->getId());
     }

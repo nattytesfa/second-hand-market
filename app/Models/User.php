@@ -131,6 +131,14 @@ class User extends Authenticatable
         return in_array($this->role, [self::ROLE_ADMIN, self::ROLE_SUPERADMIN], true);
     }
 
+    /**
+     * The route a signed-in user should land on after authentication.
+     */
+    public function landingRoute(): string
+    {
+        return $this->hasAdminAccess() ? 'admin.dashboard' : 'home';
+    }
+
     public function isPhoneVerified(): bool
     {
         return $this->phone_verified_at !== null;

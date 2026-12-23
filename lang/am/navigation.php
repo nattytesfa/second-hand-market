@@ -3,6 +3,7 @@
 return [
     'home' => 'ዋና ገጽ',
     'dashboard' => 'ዳሽቦርድ',
+    'account' => 'መዝገብ',
     'my_listings' => 'የእኔ ማስታወቂያዎች',
     'favorites' => 'ተወዳጆች',
     'inbox' => 'መልዕክት ሳጥን',

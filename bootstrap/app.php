@@ -4,6 +4,7 @@ use App\Http\Middleware\EnsureAccountIsActive;
 use App\Http\Middleware\EnsurePhoneIsVerified;
 use App\Http\Middleware\EnsureUserHasAdminRole;
 use App\Http\Middleware\EnsureUserIsSuperAdmin;
+use App\Http\Middleware\RedirectAdminsToDashboard;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -21,6 +22,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'account.active' => EnsureAccountIsActive::class,
             'admin' => EnsureUserHasAdminRole::class,
             'superadmin' => EnsureUserIsSuperAdmin::class,
+            'buyer.only' => RedirectAdminsToDashboard::class,
         ]);
 
         // Session selection must be applied to every web route, including

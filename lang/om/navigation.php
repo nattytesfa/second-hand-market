@@ -3,6 +3,7 @@
 return [
     'home' => 'Fuula Duraa',
     'dashboard' => 'Daashboordii',
+    'account' => 'Herrega',
     'my_listings' => 'Tarreeffamoota Koo',
     'favorites' => 'Jaallatamoota',
     'inbox' => 'Saanduqa Ergaa',

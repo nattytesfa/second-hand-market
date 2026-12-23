@@ -39,7 +39,7 @@ Route::middleware('auth')->group(function () {
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])
         ->name('logout');
 
-    Route::middleware('account.active')->group(function () {
+    Route::middleware(['account.active', 'buyer.only'])->group(function () {
         Route::get('verify-phone', [PhoneVerificationController::class, 'create'])
             ->name('otp.create');
 

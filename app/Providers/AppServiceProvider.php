@@ -17,6 +17,7 @@ use App\Services\Contracts\ItemImageProcessor;
 use App\Services\Contracts\OtpProvider;
 use App\Services\InterventionItemImageProcessor;
 use App\Services\PassthroughItemImageProcessor;
+use Illuminate\Auth\Middleware\RedirectIfAuthenticated;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -42,6 +43,14 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // Send signed-in visitors away from guest-only screens using the same
+        // role-aware landing page as a fresh login.
+        RedirectIfAuthenticated::redirectUsing(function (Request $request): string {
+            $user = $request->user();
+
+            return $user ? route($user->landingRoute()) : route('home');
+        });
+
         // Authorization is explicit: only the seeded superadmin role passes.
         Gate::define('access-superadmin', fn (User $user): bool => $user->isSuperAdmin());
 

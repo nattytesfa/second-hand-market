@@ -100,8 +100,8 @@ class LocalizationTest extends TestCase
 
         $user = User::factory()->create();
 
-        // Phase 3.1 makes the language switcher part of the public marketplace
-        // header, including for signed-in visitors.
+        // The language switcher lives in the public marketplace footer,
+        // including for signed-in visitors.
         $this->actingAs($user)->get('/')
             ->assertOk()
             ->assertSee('አማርኛ')
