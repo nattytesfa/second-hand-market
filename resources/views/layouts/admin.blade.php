@@ -107,6 +107,21 @@
                 @endisset
 
                 <main class="px-4 py-8 sm:px-6 lg:px-8">
+                    @if (session('status') || session('error'))
+                        <div class="mb-6 space-y-2">
+                            <x-auth-session-status :status="session('status')" />
+
+                            @if (session('error'))
+                                <div class="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800" role="alert">
+                                    <svg class="mt-0.5 h-4 w-4 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0 3h.008v.008H12v-.008ZM21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                    </svg>
+                                    <span>{{ session('error') }}</span>
+                                </div>
+                            @endif
+                        </div>
+                    @endif
+
                     {{ $slot }}
                 </main>
             </div>

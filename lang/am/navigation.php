@@ -7,6 +7,8 @@ return [
     'my_listings' => 'የእኔ ማስታወቂያዎች',
     'favorites' => 'ተወዳጆች',
     'inbox' => 'መልዕክት ሳጥን',
+    'wallet' => 'ኪስ ቦርሳ',
+    'orders' => 'ትዕዛዞች',
     'create_listing' => 'እቃ ሽጥ',
     'moderation' => 'ግምገማ',
     'admin' => 'አስተዳደር',

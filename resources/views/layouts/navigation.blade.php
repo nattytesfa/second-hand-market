@@ -38,6 +38,12 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('navigation.dashboard') }}
                     </x-nav-link>
+                    <x-nav-link :href="route('wallet.index')" :active="request()->routeIs('wallet.*')">
+                        {{ __('navigation.wallet') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('orders.index')" :active="request()->routeIs('orders.*')">
+                        {{ __('navigation.orders') }}
+                    </x-nav-link>
                     @if (Auth::user()->phone_verified_at)
                         <x-nav-link :href="route('listings.index')" :active="request()->routeIs('listings.*')">
                             {{ __('navigation.my_listings') }}
@@ -142,6 +148,12 @@
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('navigation.dashboard') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('wallet.index')" :active="request()->routeIs('wallet.*')">
+                {{ __('navigation.wallet') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('orders.index')" :active="request()->routeIs('orders.*')">
+                {{ __('navigation.orders') }}
             </x-responsive-nav-link>
             @if (Auth::user()->phone_verified_at)
                 <x-responsive-nav-link :href="route('listings.index')" :active="request()->routeIs('listings.index') || request()->routeIs('listings.show') || request()->routeIs('listings.edit')">

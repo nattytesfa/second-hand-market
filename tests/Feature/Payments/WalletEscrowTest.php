@@ -39,8 +39,13 @@ class WalletEscrowTest extends TestCase
         $txRef = $create->json('order.payment_reference');
         $this->assertSame(Order::STATUS_PENDING_PAYMENT, $create->json('order.status'));
 
-        // Duplicate active order for the same item is rejected.
+        // Same buyer reuses their existing pending order; a different buyer is rejected.
         $this->actingAs($buyer)->postJson(route('api.orders.store'), [
+            'item_id' => $item->id,
+        ])->assertCreated()->assertJsonPath('order.id', $orderId);
+
+        $otherBuyer = User::factory()->create();
+        $this->actingAs($otherBuyer)->postJson(route('api.orders.store'), [
             'item_id' => $item->id,
         ])->assertStatus(409);
 

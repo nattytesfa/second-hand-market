@@ -7,6 +7,8 @@ return [
     'my_listings' => 'My Listings',
     'favorites' => 'Favorites',
     'inbox' => 'Inbox',
+    'wallet' => 'Wallet',
+    'orders' => 'Orders',
     'create_listing' => 'Sell an Item',
     'moderation' => 'Moderation',
     'admin' => 'Admin',

@@ -10,6 +10,7 @@ return [
         'listings' => 'Listings',
         'pending' => 'Pending',
         'reports' => 'Reports',
+        'orders' => 'Escrow Orders',
         'settings' => 'Settings',
         'marketplace' => 'Back to marketplace',
     ],

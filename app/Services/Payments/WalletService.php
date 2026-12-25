@@ -28,6 +28,21 @@ class WalletService
     }
 
     /**
+     * Total amount currently held in escrow for purchases made by this user.
+     */
+    public function heldBalanceForBuyer(User $user): string
+    {
+        $cents = 0;
+        OrderEscrow::query()
+            ->where('buyer_id', $user->id)
+            ->where('status', OrderEscrow::STATUS_HELD)
+            ->get(['amount'])
+            ->each(fn (OrderEscrow $escrow) => $cents += $this->toMinorUnits((string) $escrow->amount));
+
+        return sprintf('%d.%02d', intdiv($cents, 100), $cents % 100);
+    }
+
+    /**
      * Hold funds in escrow for a paid order. Idempotent by order/reference.
      */
     public function holdForOrder(Order $order): OrderEscrow
@@ -87,7 +102,7 @@ class WalletService
                 return $lockedOrder;
             }
 
-            if (! $escrow || $lockedOrder->status !== Order::STATUS_PAID_HELD || $escrow->status !== OrderEscrow::STATUS_HELD) {
+            if (! $escrow || ! in_array($lockedOrder->status, [Order::STATUS_PAID_HELD, Order::STATUS_DISPUTED], true) || $escrow->status !== OrderEscrow::STATUS_HELD) {
                 throw new RuntimeException('Order is not releasable.');
             }
 

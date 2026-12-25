@@ -10,6 +10,7 @@ return [
         'listings' => 'Tarreeffamoota',
         'pending' => 'Eeggachaa jiran',
         'reports' => 'Gabaasaawwan',
+        'orders' => 'Ajajoota Escrow',
         'settings' => 'Qindaa’ina',
         'marketplace' => 'Gara gabaa deebi’i',
     ],

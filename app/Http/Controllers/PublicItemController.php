@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\ItemStatus;
 use App\Models\Item;
+use App\Models\Order;
 use App\Models\Report;
 use App\Services\ItemViewCounter;
 use App\Services\MarketplaceListingService;
@@ -44,6 +46,22 @@ class PublicItemController extends Controller
             ]);
         }
 
+        $activeOrder = null;
+        $user = $request->user();
+        if ($user !== null && $item->status === ItemStatus::Active) {
+            $activeOrder = Order::query()
+                ->where('item_id', $item->id)
+                ->where('buyer_id', $user->getKey())
+                ->whereIn('status', [
+                    Order::STATUS_PENDING_PAYMENT,
+                    Order::STATUS_PAID_HELD,
+                    Order::STATUS_DISPUTED,
+                ])
+                ->with('escrow')
+                ->latest('id')
+                ->first();
+        }
+
         $similarItems = $this->listings->similar($item);
 
         $title = $item->title.' · '.config('app.name', 'Adama Second-Hand Market');
@@ -53,7 +71,7 @@ class PublicItemController extends Controller
             'slug' => $canonicalSlug,
         ]);
 
-        return view('items.show', compact('item', 'title', 'metaDescription', 'canonicalUrl', 'similarItems') + [
+        return view('items.show', compact('item', 'title', 'metaDescription', 'canonicalUrl', 'similarItems', 'activeOrder') + [
             'itemReportReasons' => Report::reasonsFor(Report::TARGET_ITEM),
             'userReportReasons' => Report::reasonsFor(Report::TARGET_USER),
         ]);

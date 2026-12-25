@@ -7,6 +7,8 @@ return [
     'my_listings' => 'Tarreeffamoota Koo',
     'favorites' => 'Jaallatamoota',
     'inbox' => 'Saanduqa Ergaa',
+    'wallet' => 'Boorsaa',
+    'orders' => 'Ajajoota',
     'create_listing' => 'Meeshaa Gurguri',
     'moderation' => 'Gamaaggama',
     'admin' => 'Bulchiinsa',

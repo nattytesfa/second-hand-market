@@ -10,6 +10,7 @@ return [
         'listings' => 'ማስታወቂያዎች',
         'pending' => 'በግምገማ ላይ',
         'reports' => 'ሪፖርቶች',
+        'orders' => 'የእሴሮ ትዕዛዞች',
         'settings' => 'ቅንብሮች',
         'marketplace' => 'ወደ ገበያው ተመለስ',
     ],

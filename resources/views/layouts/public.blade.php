@@ -60,6 +60,12 @@
                                     <a href="{{ route('conversations.index') }}" @class([$navLinkBase, $navLinkActive => request()->routeIs('conversations.*'), $navLinkIdle => ! request()->routeIs('conversations.*')]) @if (request()->routeIs('conversations.*')) aria-current="page" @endif>
                                         {{ __('navigation.inbox') }}
                                     </a>
+                                    <a href="{{ route('wallet.index') }}" @class([$navLinkBase, $navLinkActive => request()->routeIs('wallet.*'), $navLinkIdle => ! request()->routeIs('wallet.*')]) @if (request()->routeIs('wallet.*')) aria-current="page" @endif>
+                                        {{ __('navigation.wallet') }}
+                                    </a>
+                                    <a href="{{ route('orders.index') }}" @class([$navLinkBase, $navLinkActive => request()->routeIs('orders.*'), $navLinkIdle => ! request()->routeIs('orders.*')]) @if (request()->routeIs('orders.*')) aria-current="page" @endif>
+                                        {{ __('navigation.orders') }}
+                                    </a>
                                 @endauth
                             </nav>
                         </div>
@@ -95,6 +101,8 @@
                                             </div>
                                         </div>
                                         <x-dropdown-link :href="route('dashboard')">{{ __('navigation.dashboard') }}</x-dropdown-link>
+                                        <x-dropdown-link :href="route('wallet.index')">{{ __('navigation.wallet') }}</x-dropdown-link>
+                                        <x-dropdown-link :href="route('orders.index')">{{ __('navigation.orders') }}</x-dropdown-link>
                                         @if (auth()->user()->isPhoneVerified())
                                             <x-dropdown-link :href="route('listings.index')">{{ __('navigation.my_listings') }}</x-dropdown-link>
                                         @endif
@@ -156,6 +164,8 @@
                         @auth
                             <a href="{{ route('favorites.index') }}" @click="open = false" @class([$mobileLinkBase, $mobileLinkActive => request()->routeIs('favorites.*'), $mobileLinkIdle => ! request()->routeIs('favorites.*')]) @if (request()->routeIs('favorites.*')) aria-current="page" @endif>{{ __('navigation.favorites') }}</a>
                             <a href="{{ route('conversations.index') }}" @click="open = false" @class([$mobileLinkBase, $mobileLinkActive => request()->routeIs('conversations.*'), $mobileLinkIdle => ! request()->routeIs('conversations.*')]) @if (request()->routeIs('conversations.*')) aria-current="page" @endif>{{ __('navigation.inbox') }}</a>
+                            <a href="{{ route('wallet.index') }}" @click="open = false" @class([$mobileLinkBase, $mobileLinkActive => request()->routeIs('wallet.*'), $mobileLinkIdle => ! request()->routeIs('wallet.*')]) @if (request()->routeIs('wallet.*')) aria-current="page" @endif>{{ __('navigation.wallet') }}</a>
+                            <a href="{{ route('orders.index') }}" @click="open = false" @class([$mobileLinkBase, $mobileLinkActive => request()->routeIs('orders.*'), $mobileLinkIdle => ! request()->routeIs('orders.*')]) @if (request()->routeIs('orders.*')) aria-current="page" @endif>{{ __('navigation.orders') }}</a>
                             @if (auth()->user()->isPhoneVerified())
                                 <a href="{{ route('listings.index') }}" @click="open = false" @class([$mobileLinkBase, $mobileLinkActive => request()->routeIs('listings.index', 'listings.show', 'listings.edit'), $mobileLinkIdle => ! request()->routeIs('listings.index', 'listings.show', 'listings.edit')]) @if (request()->routeIs('listings.index', 'listings.show', 'listings.edit')) aria-current="page" @endif>{{ __('navigation.my_listings') }}</a>
                                 <a href="{{ route('listings.create') }}" @click="open = false" @class([$mobileLinkBase, $mobileLinkActive => request()->routeIs('listings.create'), $mobileLinkIdle => ! request()->routeIs('listings.create')]) @if (request()->routeIs('listings.create')) aria-current="page" @endif>{{ __('marketplace.nav.sell') }}</a>
@@ -223,6 +233,8 @@
                                     @auth
                                         <li><a href="{{ route('favorites.index') }}" class="text-slate-400 transition hover:text-white">{{ __('navigation.favorites') }}</a></li>
                                         <li><a href="{{ route('conversations.index') }}" class="text-slate-400 transition hover:text-white">{{ __('navigation.inbox') }}</a></li>
+                                        <li><a href="{{ route('wallet.index') }}" class="text-slate-400 transition hover:text-white">{{ __('navigation.wallet') }}</a></li>
+                                        <li><a href="{{ route('orders.index') }}" class="text-slate-400 transition hover:text-white">{{ __('navigation.orders') }}</a></li>
                                     @endauth
                                 </ul>
                             </div>
@@ -232,6 +244,8 @@
                                 <ul class="mt-4 space-y-3 text-sm">
                                     @auth
                                         <li><a href="{{ route('dashboard') }}" class="text-slate-400 transition hover:text-white">{{ __('navigation.dashboard') }}</a></li>
+                                        <li><a href="{{ route('wallet.index') }}" class="text-slate-400 transition hover:text-white">{{ __('navigation.wallet') }}</a></li>
+                                        <li><a href="{{ route('orders.index') }}" class="text-slate-400 transition hover:text-white">{{ __('navigation.orders') }}</a></li>
                                         @if (auth()->user()->isPhoneVerified())
                                             <li><a href="{{ route('listings.index') }}" class="text-slate-400 transition hover:text-white">{{ __('navigation.my_listings') }}</a></li>
                                         @endif

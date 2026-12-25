@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ListingModerationController;
+use App\Http\Controllers\Admin\OrderManagementController;
 use App\Http\Controllers\Admin\ReportManagementController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\UserManagementController;
@@ -12,9 +13,11 @@ use App\Http\Controllers\ItemImageController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\MarketplaceController;
 use App\Http\Controllers\MessageController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicItemController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\WalletController;
 use Illuminate\Support\Facades\Route;
 
 // Available to guests and authenticated users; session-backed and CSRF protected.
@@ -37,6 +40,24 @@ Route::middleware('buyer.only')->group(function () {
 
         Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
         Route::match(['put', 'patch'], '/profile', [ProfileController::class, 'update'])->name('profile.update');
+
+        // Wallet, orders and escrow actions are session-authenticated and CSRF protected.
+        Route::get('/wallet', [WalletController::class, 'index'])->name('wallet.index');
+        Route::get('/wallet/transactions', [WalletController::class, 'transactions'])->name('wallet.transactions');
+
+        Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
+        Route::post('/orders', [OrderController::class, 'store'])
+            ->middleware('phone.verified')
+            ->name('orders.store');
+        Route::get('/orders/{order}', [OrderController::class, 'show'])
+            ->whereNumber('order')
+            ->name('orders.show');
+        Route::post('/orders/{order}/confirm-receipt', [OrderController::class, 'confirmReceipt'])
+            ->whereNumber('order')
+            ->name('orders.confirm-receipt');
+        Route::post('/orders/{order}/cancel', [OrderController::class, 'cancel'])
+            ->whereNumber('order')
+            ->name('orders.cancel');
 
         // Favorites are a buyer feature and do not require phone verification.
         Route::get('/favorites', [FavoriteController::class, 'index'])->name('favorites.index');
@@ -124,6 +145,20 @@ Route::middleware(['auth', 'account.active', 'admin'])
         Route::patch('/listings/{item}/approve', [ListingModerationController::class, 'approve'])->whereNumber('item')->name('listings.approve');
         Route::patch('/listings/{item}/reject', [ListingModerationController::class, 'reject'])->whereNumber('item')->name('listings.reject');
         Route::delete('/listings/{item}', [ListingModerationController::class, 'destroy'])->whereNumber('item')->name('listings.destroy');
+
+        Route::get('/orders', [OrderManagementController::class, 'index'])->name('orders.index');
+        Route::get('/orders/{order}', [OrderManagementController::class, 'show'])
+            ->whereNumber('order')
+            ->name('orders.show');
+        Route::post('/orders/{order}/dispute', [OrderManagementController::class, 'dispute'])
+            ->whereNumber('order')
+            ->name('orders.dispute');
+        Route::post('/orders/{order}/release', [OrderManagementController::class, 'release'])
+            ->whereNumber('order')
+            ->name('orders.release');
+        Route::post('/orders/{order}/refund', [OrderManagementController::class, 'refund'])
+            ->whereNumber('order')
+            ->name('orders.refund');
 
         Route::get('/reports', [ReportManagementController::class, 'index'])->name('reports.index');
         Route::get('/reports/{report}', [ReportManagementController::class, 'show'])->whereNumber('report')->name('reports.show');

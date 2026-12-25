@@ -5,6 +5,7 @@
     $leafCategory = $item->category;
     $isFavorited = auth()->check() && $item->isFavoritedBy(auth()->user());
     $isOwner = auth()->check() && $item->isOwnedBy(auth()->user());
+    $activeOrder ??= null;
 @endphp
 
 <x-public-layout :title="$title" :meta-description="$metaDescription" :canonical="$canonicalUrl">
@@ -132,6 +133,73 @@
                                 </a>
                             @endauth
                         </div>
+
+                        @unless ($isOwner)
+                            <div class="mt-4 rounded-2xl border border-forest/15 bg-forest/5 p-4">
+                                <div class="flex items-start gap-2.5">
+                                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-forest text-white">
+                                        <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
+                                        </svg>
+                                    </span>
+                                    <div class="min-w-0">
+                                        <p class="text-sm font-bold text-ink">{{ __('payments.actions.buy_now') }}</p>
+                                        <p class="mt-0.5 text-xs leading-relaxed text-stone">{{ __('payments.help.escrow_hold') }}</p>
+                                    </div>
+                                </div>
+
+                                @guest
+                                    <a href="{{ route('login') }}" class="btn-primary mt-3 w-full">{{ __('payments.help.login_to_buy') }}</a>
+                                @else
+                                    @unless (auth()->user()->isPhoneVerified())
+                                        <p class="mt-3 text-xs font-medium text-amber-800">{{ __('payments.help.verify_phone') }}</p>
+                                        <a href="{{ route('otp.create') }}" class="btn-secondary mt-2 w-full">{{ __('navigation.verify_phone') }}</a>
+                                    @elseif ($activeOrder)
+                                        <div class="mt-3 space-y-2.5">
+                                            <div class="flex items-center justify-between gap-2">
+                                                <x-payment.status-badge :status="$activeOrder->status" />
+                                                <a href="{{ route('orders.show', $activeOrder) }}" class="text-xs font-semibold text-forest hover:text-forest-deep">{{ __('payments.labels.view_order') }} &rarr;</a>
+                                            </div>
+
+                                            @if ($activeOrder->status === \App\Models\Order::STATUS_PENDING_PAYMENT)
+                                                <p class="text-xs text-stone">{{ __('payments.help.waiting_payment') }}</p>
+                                                @if ($activeOrder->provider_checkout_url)
+                                                    <a href="{{ $activeOrder->provider_checkout_url }}" class="btn-primary w-full">{{ __('payments.actions.continue_payment') }}</a>
+                                                @endif
+                                                <form method="POST" action="{{ route('orders.cancel', $activeOrder) }}">
+                                                    @csrf
+                                                    <button type="submit" class="btn-secondary w-full">{{ __('payments.actions.cancel_order') }}</button>
+                                                </form>
+                                            @elseif ($activeOrder->status === \App\Models\Order::STATUS_PAID_HELD)
+                                                <p class="text-xs text-stone">{{ __('payments.help.waiting_confirmation') }}</p>
+                                                <form method="POST" action="{{ route('orders.confirm-receipt', $activeOrder) }}" onsubmit="return confirm(@json(__('payments.help.confirm_prompt')));">
+                                                    @csrf
+                                                    <button type="submit" class="btn-primary w-full">{{ __('payments.actions.confirm_receipt') }}</button>
+                                                </form>
+                                            @elseif ($activeOrder->status === \App\Models\Order::STATUS_DISPUTED)
+                                                <p class="text-xs text-stone">{{ __('payments.help.dispute_review') }}</p>
+                                            @endif
+                                        </div>
+                                    @else
+                                        <form method="POST" action="{{ route('orders.store') }}" class="mt-3">
+                                            @csrf
+                                            <input type="hidden" name="item_id" value="{{ $item->id }}">
+                                            <button type="submit" class="btn-primary w-full">
+                                                <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z" />
+                                                </svg>
+                                                <span>{{ __('payments.actions.buy_now') }}</span>
+                                            </button>
+                                        </form>
+                                        @unless (config('chapa.enabled'))
+                                            <p class="mt-2 text-xs text-amber-800">{{ __('payments.help.not_configured') }}</p>
+                                        @endunless
+                                    @endif
+                                @endguest
+
+                                <p class="mt-3 text-[11px] leading-relaxed text-stone">{{ __('payments.help.guarantee') }}</p>
+                            </div>
+                        @endunless
 
                         <dl class="mt-6 grid gap-0 text-sm">
                             <div class="flex justify-between gap-4 border-b border-slate-100 py-3">

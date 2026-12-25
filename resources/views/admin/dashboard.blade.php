@@ -9,6 +9,8 @@
         ['label' => __('admin.dashboard.stats.active_listings'), 'value' => (int) $itemStats->active, 'href' => route('admin.listings.index', ['status' => \App\Enums\ItemStatus::Active->value])],
         ['label' => __('admin.dashboard.stats.sold_listings'), 'value' => (int) $itemStats->sold, 'href' => route('admin.listings.index', ['status' => \App\Enums\ItemStatus::Sold->value])],
         ['label' => __('admin.dashboard.stats.pending_reports'), 'value' => $pendingReports, 'href' => route('admin.reports.index', ['status' => \App\Models\Report::STATUS_PENDING])],
+        ['label' => __('payments.status.paid_held'), 'value' => (int) $orderStats->held, 'href' => route('admin.orders.index', ['status' => \App\Models\Order::STATUS_PAID_HELD])],
+        ['label' => __('payments.status.disputed'), 'value' => (int) $orderStats->disputed, 'href' => route('admin.orders.index', ['status' => \App\Models\Order::STATUS_DISPUTED])],
     ];
 
     $userStatusStyles = [
@@ -200,6 +202,7 @@
                 <a href="{{ route('admin.listings.index') }}" class="chip hover:border-slate-300 hover:text-ink">{{ __('admin.nav.listings') }}</a>
                 <a href="{{ route('admin.listings.pending') }}" class="chip hover:border-slate-300 hover:text-ink">{{ __('admin.nav.pending') }}</a>
                 <a href="{{ route('admin.reports.index') }}" class="chip hover:border-slate-300 hover:text-ink">{{ __('admin.nav.reports') }}</a>
+                <a href="{{ route('admin.orders.index') }}" class="chip hover:border-slate-300 hover:text-ink">{{ __('admin.nav.orders') }}</a>
                 <a href="{{ route('admin.settings.edit') }}" class="chip hover:border-slate-300 hover:text-ink">{{ __('admin.nav.settings') }}</a>
                 <a href="{{ route('marketplace.index') }}" class="chip ms-auto hover:border-slate-300 hover:text-ink">{{ __('admin.nav.marketplace') }}</a>
             </div>

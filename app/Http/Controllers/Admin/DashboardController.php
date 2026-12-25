@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Enums\ItemStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Item;
+use App\Models\Order;
 use App\Models\Report;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
@@ -40,6 +41,21 @@ class DashboardController extends Controller
             ->where('status', Report::STATUS_PENDING)
             ->count();
 
+        $orderStats = DB::table('orders')
+            ->selectRaw(
+                'COALESCE(SUM(CASE WHEN status = ? THEN 1 ELSE 0 END), 0) AS held,
+                 COALESCE(SUM(CASE WHEN status = ? THEN 1 ELSE 0 END), 0) AS disputed,
+                 COALESCE(SUM(CASE WHEN status = ? THEN 1 ELSE 0 END), 0) AS completed,
+                 COALESCE(SUM(CASE WHEN status = ? THEN 1 ELSE 0 END), 0) AS refunded',
+                [
+                    Order::STATUS_PAID_HELD,
+                    Order::STATUS_DISPUTED,
+                    Order::STATUS_COMPLETED,
+                    Order::STATUS_REFUNDED,
+                ]
+            )
+            ->first();
+
         $recentUsers = User::query()
             ->latest('id')
             ->limit(5)
@@ -61,6 +77,7 @@ class DashboardController extends Controller
             'userStats' => $userStats,
             'itemStats' => $itemStats,
             'pendingReports' => $pendingReports,
+            'orderStats' => $orderStats,
             'recentUsers' => $recentUsers,
             'recentListings' => $recentListings,
             'recentReports' => $recentReports,

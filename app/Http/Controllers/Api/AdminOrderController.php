@@ -4,51 +4,47 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
-use App\Services\Payments\WalletService;
+use App\Services\Payments\OrderService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use RuntimeException;
 
 class AdminOrderController extends Controller
 {
-    public function markDisputed(Request $request, Order $order): JsonResponse
+    public function markDisputed(Request $request, Order $order, OrderService $orders): JsonResponse
     {
-        if ($order->status !== Order::STATUS_PAID_HELD) {
-            abort(409, 'Only held orders can be disputed.');
-        }
-
-        $order->status = Order::STATUS_DISPUTED;
-        $order->save();
-
-        return response()->json(['order' => $order->fresh(['escrow'])]);
+        return response()->json(['order' => $orders->markDisputed($order)]);
     }
 
-    public function release(Request $request, Order $order, WalletService $wallet): JsonResponse
-    {
-        $data = $request->validate([
-            'note' => ['nullable', 'string', 'max:2000'],
-        ]);
-
-        $updated = $wallet->releaseToSeller($order, $request->user(), true);
-        if ($data['note'] ?? null) {
-            $updated->resolution_note = $data['note'];
-            $updated->save();
-        }
-
-        return response()->json([
-            'order' => $updated->load('escrow'),
-            'message' => 'Dispute resolved: escrow released to seller.',
-        ]);
-    }
-
-    public function refund(Request $request, Order $order, WalletService $wallet): JsonResponse
+    public function release(Request $request, Order $order, OrderService $orders): JsonResponse
     {
         $data = $request->validate([
             'note' => ['nullable', 'string', 'max:2000'],
         ]);
 
         try {
-            $updated = $wallet->refundByAdmin($order, $request->user(), $data['note'] ?? null);
+            $updated = $orders->releaseByAdmin($request->user(), $order, $data['note'] ?? null);
+        } catch (RuntimeException $e) {
+            return response()->json([
+                'message' => 'Order could not be released.',
+                'error' => $e->getMessage(),
+            ], 409);
+        }
+
+        return response()->json([
+            'order' => $updated,
+            'message' => 'Dispute resolved: escrow released to seller.',
+        ]);
+    }
+
+    public function refund(Request $request, Order $order, OrderService $orders): JsonResponse
+    {
+        $data = $request->validate([
+            'note' => ['nullable', 'string', 'max:2000'],
+        ]);
+
+        try {
+            $updated = $orders->refundByAdmin($request->user(), $order, $data['note'] ?? null);
         } catch (RuntimeException $e) {
             return response()->json([
                 'message' => 'Refund could not be processed.',
