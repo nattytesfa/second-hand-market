@@ -86,6 +86,29 @@ class ExchangeAndReportInboxTest extends TestCase
             ->assertSeeText('No violation found. Thank you for your patience.');
     }
 
+    public function test_item_detail_exchange_widget_uses_existing_friendly_labels(): void
+    {
+        $buyer = User::factory()->create();
+        $seller = User::factory()->create();
+        $item = Item::factory()->for($seller)->active()->create();
+
+        foreach (['en', 'am', 'om'] as $locale) {
+            $this->actingAs($buyer)
+                ->withSession(['locale' => $locale])
+                ->get(route('items.show', $item))
+                ->assertOk()
+                ->assertSeeText(__('navigation.create_listing', [], $locale))
+                ->assertDontSee('listings.create.action');
+
+            $this->actingAs($buyer)
+                ->withSession(['locale' => $locale])
+                ->get(route('exchanges.index'))
+                ->assertOk()
+                ->assertSeeText(__('marketplace.nav.browse', [], $locale))
+                ->assertDontSee('marketplace.actions.browse');
+        }
+    }
+
     public function test_exchange_offer_send_and_accept_post_messages_to_inbox(): void
     {
         $requester = User::factory()->create();

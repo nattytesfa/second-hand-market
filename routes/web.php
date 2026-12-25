@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\ExchangeManagementController;
 use App\Http\Controllers\Admin\ListingModerationController;
 use App\Http\Controllers\Admin\OrderManagementController;
 use App\Http\Controllers\Admin\ReportManagementController;
@@ -179,6 +180,14 @@ Route::middleware(['auth', 'account.active', 'admin'])
         Route::post('/orders/{order}/refund', [OrderManagementController::class, 'refund'])
             ->whereNumber('order')
             ->name('orders.refund');
+
+        Route::get('/exchanges', [ExchangeManagementController::class, 'index'])->name('exchanges.index');
+        Route::get('/exchanges/{exchangeOffer}', [ExchangeManagementController::class, 'show'])
+            ->whereNumber('exchangeOffer')
+            ->name('exchanges.show');
+        Route::post('/exchanges/{exchangeOffer}/cancel', [ExchangeManagementController::class, 'cancel'])
+            ->whereNumber('exchangeOffer')
+            ->name('exchanges.cancel');
 
         Route::get('/reports', [ReportManagementController::class, 'index'])->name('reports.index');
         Route::get('/reports/{report}', [ReportManagementController::class, 'show'])->whereNumber('report')->name('reports.show');

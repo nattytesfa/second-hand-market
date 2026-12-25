@@ -12,6 +12,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
+use App\Support\AdminExchangeNotifier;
 use App\Support\ConversationService;
 
 class ExchangeOfferController extends Controller
@@ -106,6 +107,7 @@ class ExchangeOfferController extends Controller
             $body .= "\n\n" . $offer->message;
         }
         app(ConversationService::class)->sendItemMessage($item, $user, $user, $body);
+        app(AdminExchangeNotifier::class)->send($offer, 'created');
 
         return back()->with('status', __('exchanges.messages.sent'));
     }
@@ -164,6 +166,7 @@ class ExchangeOfferController extends Controller
                 if ($offer->requestedItem && $offer->requester) {
                     app(ConversationService::class)->sendItemMessage($offer->requestedItem, $offer->requester, $offer->receiver ?? $offer->requester, $body);
                 }
+                app(AdminExchangeNotifier::class)->send($offer, 'accepted');
             });
         } catch (\RuntimeException $e) {
             return back()->with('error', $e->getMessage());

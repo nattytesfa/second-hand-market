@@ -191,7 +191,7 @@
                                                 </div>
                                             @elseif ($myExchangeableItems->isEmpty())
                                                 <p class="mt-3 text-xs text-stone">{{ __('exchanges.item.no_items') }}</p>
-                                                <a href="{{ route('listings.create') }}" class="btn-secondary mt-2 w-full">{{ __('listings.create.action') }}</a>
+                                                <a href="{{ route('listings.create') }}" class="btn-secondary mt-2 w-full">{{ __('navigation.create_listing') }}</a>
                                             @else
                                                 <details class="group mt-3 overflow-hidden rounded-2xl border border-slate-200 bg-white">
                                                     <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-ink transition hover:bg-slate-50">

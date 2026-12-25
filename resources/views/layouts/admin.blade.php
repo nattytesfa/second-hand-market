@@ -85,6 +85,18 @@
                             {{ __('admin.title') }}
                         </span>
 
+                        @php($pendingExchangeCount = \App\Models\ExchangeOffer::query()->where('status', \App\Models\ExchangeOffer::STATUS_PENDING)->count())
+                        @if ($pendingExchangeCount > 0)
+                            <a href="{{ route('admin.exchanges.index', ['status' => \App\Models\ExchangeOffer::STATUS_PENDING]) }}" class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800 ring-1 ring-inset ring-amber-600/10 transition hover:bg-amber-100">
+                                <span class="relative flex h-1.5 w-1.5">
+                                    <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75"></span>
+                                    <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-amber-500"></span>
+                                </span>
+                                <span class="sm:hidden">{{ number_format($pendingExchangeCount) }}</span>
+                                <span class="hidden sm:inline">{{ number_format($pendingExchangeCount) }} {{ __('admin.nav.exchanges') }}</span>
+                            </a>
+                        @endif
+
                         @php($pendingReportCount = \App\Models\Report::query()->where('status', \App\Models\Report::STATUS_PENDING)->count())
                         @if ($pendingReportCount > 0)
                             <a href="{{ route('admin.reports.index', ['status' => \App\Models\Report::STATUS_PENDING]) }}" class="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-2.5 py-1 text-[11px] font-semibold text-rose-700 ring-1 ring-inset ring-rose-600/10 transition hover:bg-rose-100">

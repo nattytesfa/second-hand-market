@@ -41,7 +41,7 @@
             <div class="card card-pad text-center">
                 <p class="font-semibold text-ink">{{ __('exchanges.empty.title') }}</p>
                 <p class="mt-2 text-sm text-stone">{{ $direction === 'sent' ? __('exchanges.empty.sent') : __('exchanges.empty.received') }}</p>
-                <a href="{{ route('marketplace.index') }}" class="btn-primary mt-4">{{ __('marketplace.actions.browse') }}</a>
+                <a href="{{ route('marketplace.index') }}" class="btn-primary mt-4">{{ __('marketplace.nav.browse') }}</a>
             </div>
         @else
             <div class="space-y-4">

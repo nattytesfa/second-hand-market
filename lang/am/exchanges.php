@@ -31,7 +31,8 @@ return [
     'empty' => ['title' => 'ገና የልውውጥ ጥያቄ የለም', 'sent' => 'የሚልኳቸው ጥያቄዎች እዚህ ይታያሉ።', 'received' => 'ለማስታወቂያዎ ልውውጥ ሲጠየቅ እዚህ ይታያል።'],
     'inbox' => [
         'sent' => ':name የ:offered እቃን በ:requested ለመለዋወጥ ሀሳብ አቅርቧል።',
-        'accepted' => 'በ:offered እና :requested መካከል ያለው የልውውጥ ጥያቄ ተቀባይነት አግኝቷል። ሁለቱም እቃዎች እንደተሸጡ ምልክት ተደርገዋል።',
+    'accepted' => 'በ:offered እና :requested መካከል ያለው የልውውጥ ጥያቄ ተቀባይነት አግኝቷል። ሁለቱም እቃዎች እንደተሸጡ ምልክት ተደርገዋል።',
+        'admin_cancelled' => 'በ:offered እና :requested መካከል ያለውን የልውውጥ ጥያቄ አስተዳደሩ ሰርዟል።',
     ],
     'dashboard' => ['sent_pending' => 'የተላኩ በመጠባበቅ: :count', 'received_pending' => 'የተቀበሉ በመጠባበቅ ላይ ጥያቄዎች'],
     'messages' => [

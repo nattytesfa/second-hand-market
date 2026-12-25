@@ -9,6 +9,7 @@
         ['label' => __('admin.dashboard.stats.active_listings'), 'value' => (int) $itemStats->active, 'href' => route('admin.listings.index', ['status' => \App\Enums\ItemStatus::Active->value])],
         ['label' => __('admin.dashboard.stats.sold_listings'), 'value' => (int) $itemStats->sold, 'href' => route('admin.listings.index', ['status' => \App\Enums\ItemStatus::Sold->value])],
         ['label' => __('admin.dashboard.stats.pending_reports'), 'value' => $pendingReports, 'href' => route('admin.reports.index', ['status' => \App\Models\Report::STATUS_PENDING])],
+        ['label' => __('admin.dashboard.stats.pending_exchanges'), 'value' => $pendingExchanges, 'href' => route('admin.exchanges.index', ['status' => \App\Models\ExchangeOffer::STATUS_PENDING])],
         ['label' => __('payments.status.paid_held'), 'value' => (int) $orderStats->held, 'href' => route('admin.orders.index', ['status' => \App\Models\Order::STATUS_PAID_HELD])],
         ['label' => __('payments.status.disputed'), 'value' => (int) $orderStats->disputed, 'href' => route('admin.orders.index', ['status' => \App\Models\Order::STATUS_DISPUTED])],
     ];
@@ -47,6 +48,15 @@
                                 <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-rose-500"></span>
                             </span>
                             {{ number_format($pendingReports) }} {{ __('admin.dashboard.stats.pending_reports') }}
+                        </a>
+                    @endif
+                    @if ($pendingExchanges > 0)
+                        <a href="{{ route('admin.exchanges.index', ['status' => \App\Models\ExchangeOffer::STATUS_PENDING]) }}" class="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800 ring-1 ring-inset ring-amber-600/10 transition hover:bg-amber-100">
+                            <span class="relative flex h-1.5 w-1.5">
+                                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75"></span>
+                                <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-amber-500"></span>
+                            </span>
+                            {{ number_format($pendingExchanges) }} {{ __('admin.dashboard.stats.pending_exchanges') }}
                         </a>
                     @endif
                 </div>

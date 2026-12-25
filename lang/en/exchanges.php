@@ -30,7 +30,7 @@ return [
     ],
     'status' => [
         'pending' => 'Pending',
-        'accepted' => 'Accepted',
+    'accepted' => 'Accepted',
         'declined' => 'Declined',
         'cancelled' => 'Cancelled',
     ],
@@ -61,6 +61,7 @@ return [
     'inbox' => [
         'sent' => ':name proposed to exchange :offered for :requested.',
         'accepted' => 'Your exchange offer between :offered and :requested was accepted. Both items were marked as sold.',
+        'admin_cancelled' => 'The administration cancelled the exchange offer between :offered and :requested.',
     ],
     'dashboard' => [
         'sent_pending' => 'Sent pending: :count',

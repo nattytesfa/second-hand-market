@@ -31,7 +31,8 @@ return [
     'empty' => ['title' => 'Gaaffiin jijjiirraa hin jiru', 'sent' => 'Gaaffiin ati ergitu asitti ni mulʼata.', 'received' => 'Yeroo namni tarreeffama kee jijjiiruu gaafatu asitti ni mulʼata.'],
     'inbox' => [
         'sent' => ':name meeshaa :offered meeshaa :requested waliin jijjiiruuf gaafateera.',
-        'accepted' => 'Gaaffiin jijjiirraa :offered fi :requested gidduu fudhatameera. Meeshaaleen lamaan akka gurguramaniitti mallatteeffaman.',
+    'accepted' => 'Gaaffiin jijjiirraa :offered fi :requested gidduu fudhatameera. Meeshaaleen lamaan akka gurguramaniitti mallatteeffaman.',
+        'admin_cancelled' => 'Bulchaan gaaffii jijjiirraa :offered fi :requested gidduu jiru haqameera.',
     ],
     'dashboard' => ['sent_pending' => 'Ergame eegamaa: :count', 'received_pending' => 'Gaaffii fudhatame eegamaa jiru'],
     'messages' => [

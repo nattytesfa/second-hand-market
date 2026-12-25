@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Enums\ItemStatus;
 use App\Http\Controllers\Controller;
+use App\Models\ExchangeOffer;
 use App\Models\Item;
 use App\Models\Order;
 use App\Models\Report;
@@ -39,6 +40,10 @@ class DashboardController extends Controller
 
         $pendingReports = Report::query()
             ->where('status', Report::STATUS_PENDING)
+            ->count();
+
+        $pendingExchanges = ExchangeOffer::query()
+            ->where('status', ExchangeOffer::STATUS_PENDING)
             ->count();
 
         $orderStats = DB::table('orders')
@@ -77,6 +82,7 @@ class DashboardController extends Controller
             'userStats' => $userStats,
             'itemStats' => $itemStats,
             'pendingReports' => $pendingReports,
+            'pendingExchanges' => $pendingExchanges,
             'orderStats' => $orderStats,
             'recentUsers' => $recentUsers,
             'recentListings' => $recentListings,
