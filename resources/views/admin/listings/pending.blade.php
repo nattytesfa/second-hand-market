@@ -12,7 +12,6 @@
 
     <div class="animate-fade-up space-y-6">
 
-        <x-auth-session-status :status="session('status')" />
 
         @if ($items->isEmpty())
             <div class="card px-6 py-16 text-center">
@@ -63,9 +62,12 @@
                                     <td class="text-stone">{{ $item->area?->translatedName() }}</td>
                                     <td class="whitespace-nowrap text-right font-semibold text-forest">{{ number_format((float) $item->price, 2) }} ETB</td>
                                     <td class="whitespace-nowrap text-stone">{{ $item->created_at?->translatedFormat('M j, Y') }}</td>
-                                    <td class="text-right">
-                                        <a href="{{ route('admin.listings.show', $item) }}" class="btn-primary px-3 py-2 text-xs">
+                                    <td class="text-right whitespace-nowrap">
+                                        <a href="{{ route('admin.listings.show', $item) }}" class="inline-flex items-center gap-1.5 rounded-lg bg-forest px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-forest-deep">
                                             {{ __('moderation.review') }}
+                                            <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                                            </svg>
                                         </a>
                                     </td>
                                 </tr>

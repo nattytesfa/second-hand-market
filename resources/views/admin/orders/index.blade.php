@@ -2,7 +2,6 @@
     <x-slot name="header">
         <div class="flex flex-wrap items-end justify-between gap-4">
             <div>
-                <p class="eyebrow">{{ __('admin.eyebrow') }}</p>
                 <h2 class="mt-1.5 display-title text-2xl sm:text-[1.75rem]">{{ __('payments.title.admin_orders') }}</h2>
                 <p class="mt-1 text-sm text-stone">{{ __('payments.subtitle.admin_orders') }}</p>
             </div>

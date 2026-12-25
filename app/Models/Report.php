@@ -87,6 +87,7 @@ class Report extends Model
         'conversation_id',
         'reason',
         'description',
+        'admin_message',
     ];
 
     public function reporter(): BelongsTo

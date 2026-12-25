@@ -11,7 +11,6 @@
     <x-slot name="header">
         <div class="flex flex-wrap items-end justify-between gap-4">
             <div>
-                <p class="eyebrow">{{ __('admin.eyebrow') }}</p>
                 <h2 class="mt-1.5 display-title text-2xl sm:text-[1.75rem]">{{ __('admin.reports.heading') }}</h2>
                 <p class="mt-1 text-sm text-stone">{{ __('admin.reports.subheading') }}</p>
             </div>
@@ -21,7 +20,6 @@
 
     <div class="animate-fade-up space-y-6">
 
-        <x-auth-session-status :status="session('status')" />
 
         <form method="GET" action="{{ route('admin.reports.index') }}" class="card card-pad">
             <div class="flex items-center gap-2">

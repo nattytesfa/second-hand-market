@@ -24,7 +24,6 @@
 
     <div class="animate-fade-up space-y-6">
 
-        <x-auth-session-status :status="session('status')" />
 
         @if ($errors->any())
             <div class="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800" role="alert">
@@ -61,6 +60,13 @@
                     <p class="mt-2 whitespace-pre-line text-sm leading-relaxed text-stone">
                         {{ $report->description ?: __('admin.reports.no_description') }}
                     </p>
+
+                    @if ($report->admin_message)
+                        <div class="mt-6 rounded-2xl border border-slate-200 bg-slate-50/80 p-4">
+                            <p class="text-[11px] font-semibold uppercase tracking-wider text-stone">{{ __('admin.reports.admin_message') }}</p>
+                            <p class="mt-2 whitespace-pre-line text-sm leading-relaxed text-ink">{{ $report->admin_message }}</p>
+                        </div>
+                    @endif
                 </div>
 
                 <div class="card card-pad sm:p-8">
@@ -127,13 +133,23 @@
                     <form method="POST" action="{{ route('admin.reports.status', $report) }}" class="mt-4 space-y-3">
                         @csrf
                         @method('PATCH')
-                        <label for="report-status" class="field-label">{{ __('admin.reports.filter_status') }}</label>
-                        <select id="report-status" name="status" required class="input">
-                            @foreach (\App\Models\Report::REVIEW_STATUSES as $status)
-                                <option value="{{ $status }}" @selected($report->status === $status)>{{ __('admin.reports.statuses.'.$status) }}</option>
-                            @endforeach
-                        </select>
-                        <x-input-error :messages="$errors->get('status')" />
+                        <div>
+                            <label for="report-status" class="field-label">{{ __('admin.reports.filter_status') }}</label>
+                            <select id="report-status" name="status" required class="input mt-1.5">
+                                @foreach (\App\Models\Report::REVIEW_STATUSES as $status)
+                                    <option value="{{ $status }}" @selected(old('status', $report->status) === $status)>{{ __('admin.reports.statuses.'.$status) }}</option>
+                                @endforeach
+                            </select>
+                            <x-input-error :messages="$errors->get('status')" class="mt-1.5" />
+                        </div>
+
+                        <div>
+                            <label for="admin-message" class="field-label">{{ __('admin.reports.admin_message') }}</label>
+                            <textarea id="admin-message" name="admin_message" rows="4" maxlength="1000" class="input mt-1.5" placeholder="{{ __('admin.reports.admin_message_placeholder') }}">{{ old('admin_message', $report->admin_message) }}</textarea>
+                            <p class="mt-1.5 text-xs leading-relaxed text-stone">{{ __('admin.reports.admin_message_help') }}</p>
+                            <x-input-error :messages="$errors->get('admin_message')" class="mt-1.5" />
+                        </div>
+
                         <x-primary-button class="w-full justify-center">{{ __('admin.reports.update_status') }}</x-primary-button>
                     </form>
                 </div>

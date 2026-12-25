@@ -38,8 +38,18 @@
     <x-slot name="header">
         <div class="flex flex-wrap items-end justify-between gap-4">
             <div>
-                <p class="eyebrow">{{ __('admin.eyebrow') }}</p>
-                <h2 class="mt-1.5 display-title text-2xl sm:text-[1.75rem]">{{ __('admin.dashboard.heading') }}</h2>
+                <div class="flex flex-wrap items-center gap-3">
+                    <h2 class="mt-1.5 display-title text-2xl sm:text-[1.75rem]">{{ __('admin.dashboard.heading') }}</h2>
+                    @if ($pendingReports > 0)
+                        <a href="{{ route('admin.reports.index', ['status' => \App\Models\Report::STATUS_PENDING]) }}" class="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-3 py-1 text-xs font-semibold text-rose-700 ring-1 ring-inset ring-rose-600/10 transition hover:bg-rose-100">
+                            <span class="relative flex h-1.5 w-1.5">
+                                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose-400 opacity-75"></span>
+                                <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-rose-500"></span>
+                            </span>
+                            {{ number_format($pendingReports) }} {{ __('admin.dashboard.stats.pending_reports') }}
+                        </a>
+                    @endif
+                </div>
                 <p class="mt-1 text-sm text-stone">{{ __('admin.dashboard.subheading') }}</p>
             </div>
             <a href="{{ route('admin.listings.pending') }}" class="btn-secondary">
@@ -85,21 +95,32 @@
                 <p class="mt-4 pl-2 text-xs font-semibold text-forest transition group-hover:text-forest-deep">{{ __('moderation.review') }} &rarr;</p>
             </a>
 
-            <a href="{{ route('admin.reports.index', ['status' => \App\Models\Report::STATUS_PENDING]) }}" class="card card-hover relative overflow-hidden p-5 sm:p-6">
-                <span class="absolute inset-y-0 left-0 w-1 bg-forest" aria-hidden="true"></span>
+            <a href="{{ route('admin.reports.index', ['status' => \App\Models\Report::STATUS_PENDING]) }}" @class([
+                'card card-hover relative overflow-hidden p-5 sm:p-6',
+                'ring-1 ring-rose-200/70' => $pendingReports > 0,
+            ])>
+                <span @class(['absolute inset-y-0 left-0 w-1', 'bg-rose-500' => $pendingReports > 0, 'bg-slate-300' => $pendingReports === 0]) aria-hidden="true"></span>
                 <div class="flex items-start justify-between gap-4 pl-2">
                     <div>
-                        <p class="eyebrow">{{ __('admin.nav.reports') }}</p>
+                        <div class="flex items-center gap-2">
+                            <p class="eyebrow {{ $pendingReports > 0 ? 'text-rose-600' : '' }}">{{ __('admin.nav.reports') }}</p>
+                            @if ($pendingReports > 0)
+                                <span class="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-rose-700 ring-1 ring-inset ring-rose-600/10">
+                                    <span class="h-1.5 w-1.5 rounded-full bg-rose-500"></span>
+                                    {{ number_format($pendingReports) }}
+                                </span>
+                            @endif
+                        </div>
                         <p class="mt-2 font-display text-3xl font-extrabold tracking-tight text-ink">{{ number_format($pendingReports) }}</p>
                         <p class="mt-1 text-sm text-stone">{{ __('admin.dashboard.stats.pending_reports') }}</p>
                     </div>
-                    <span class="rounded-xl bg-blue-50 p-2.5 text-forest">
+                    <span @class(['rounded-xl p-2.5', 'bg-rose-50 text-rose-600' => $pendingReports > 0, 'bg-blue-50 text-forest' => $pendingReports === 0])>
                         <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v1.5M3 21v-6m0 0 2.77-.693a9 9 0 0 1 6.208.682l.108.054a9 9 0 0 0 6.086.71l3.114-.732a48.524 48.524 0 0 1-.005-10.499l-3.11.732a9 9 0 0 1-6.085-.711l-.108-.054a9 9 0 0 0-6.208-.682L3 4.5M3 15V4.5" />
                         </svg>
                     </span>
                 </div>
-                <p class="mt-4 pl-2 text-xs font-semibold text-forest transition group-hover:text-forest-deep">{{ __('admin.common.view') }} &rarr;</p>
+                <p class="mt-4 pl-2 text-xs font-semibold {{ $pendingReports > 0 ? 'text-rose-700' : 'text-forest' }} transition group-hover:text-forest-deep">{{ __('admin.common.view') }} &rarr;</p>
             </a>
         </section>
 
@@ -164,7 +185,15 @@
 
             <section class="card card-pad">
                 <div class="flex items-center justify-between gap-3">
-                    <h3 class="font-display text-lg font-bold text-ink">{{ __('admin.dashboard.recent_reports') }}</h3>
+                    <div class="flex items-center gap-2">
+                        <h3 class="font-display text-lg font-bold text-ink">{{ __('admin.dashboard.recent_reports') }}</h3>
+                        @if ($pendingReports > 0)
+                            <span class="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-2 py-0.5 text-[11px] font-bold text-rose-700 ring-1 ring-inset ring-rose-600/10">
+                                <span class="h-1.5 w-1.5 rounded-full bg-rose-500"></span>
+                                {{ number_format($pendingReports) }}
+                            </span>
+                        @endif
+                    </div>
                     <a href="{{ route('admin.reports.index') }}" class="text-xs font-semibold text-forest hover:text-forest-deep">{{ __('admin.dashboard.view_all') }}</a>
                 </div>
 

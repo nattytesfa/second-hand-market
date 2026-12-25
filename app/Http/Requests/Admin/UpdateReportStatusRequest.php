@@ -24,6 +24,7 @@ class UpdateReportStatusRequest extends FormRequest
     {
         return [
             'status' => ['required', 'string', Rule::in(Report::REVIEW_STATUSES)],
+            'admin_message' => ['nullable', 'string', 'max:1000'],
         ];
     }
 

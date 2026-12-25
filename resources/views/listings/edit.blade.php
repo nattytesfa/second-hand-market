@@ -14,8 +14,7 @@
 
     <div class="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
         <div class="min-w-0 space-y-6">
-            <x-auth-session-status :status="session('status')" />
-
+    
             <form method="POST" action="{{ route('listings.update', $item) }}" enctype="multipart/form-data" class="space-y-6">
                 @csrf
                 @method('PUT')

@@ -40,8 +40,14 @@ class ConversationController extends Controller
             ->paginate((int) config('chat.inbox_per_page', 20))
             ->withQueryString();
 
+        $unreadMessageCount = \App\Models\Message::query()
+            ->unreadFor($user)
+            ->whereHas('conversation', fn ($query) => $query->forParticipant($user))
+            ->count();
+
         return view('conversations.index', [
             'conversations' => $conversations,
+            'unreadMessageCount' => $unreadMessageCount,
         ]);
     }
 

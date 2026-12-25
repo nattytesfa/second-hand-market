@@ -29,7 +29,6 @@
     </x-slot>
 
     <div class="space-y-6">
-        <x-auth-session-status :status="session('status')" />
 
         <div class="grid items-start gap-6 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
             <section class="card animate-fade-up overflow-hidden">

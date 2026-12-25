@@ -11,7 +11,27 @@
     </x-slot>
 
     <div class="space-y-5">
-        <x-auth-session-status :status="session('status')" />
+
+        @if (($dismissedReportMessages ?? collect())->isNotEmpty())
+            <div class="space-y-3">
+                @foreach ($dismissedReportMessages as $reportNotice)
+                    <div class="rounded-2xl border border-blue-200 bg-blue-50/70 px-4 py-4 text-sm text-blue-950 shadow-soft" role="status">
+                        <div class="flex items-start gap-3">
+                            <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-blue-600 ring-1 ring-blue-200/70">
+                                <svg class="h-4.5 w-4.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
+                                </svg>
+                            </span>
+                            <div class="min-w-0">
+                                <p class="font-semibold text-blue-900">{{ __('admin.reports.message_from_admin') }}</p>
+                                <p class="mt-1 whitespace-pre-line leading-relaxed text-blue-900/85">{{ $reportNotice->admin_message }}</p>
+                                <p class="mt-2 text-xs text-blue-800/70">{{ $reportNotice->updated_at?->translatedFormat('M j, Y H:i') }}</p>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        @endif
 
         <div class="grid items-start gap-6 xl:grid-cols-[20rem_minmax(0,1fr)]">
             <aside class="space-y-4">

@@ -9,7 +9,24 @@ class ProfileController extends Controller
 {
     public function edit()
     {
-        return view('profile.show', ['user' => auth()->user()]);
+        $user = auth()->user();
+
+        $dismissedReportMessages = \App\Models\Report::query()
+            ->where('status', \App\Models\Report::STATUS_DISMISSED)
+            ->whereNotNull('admin_message')
+            ->where('admin_message', '!=', '')
+            ->where(function ($query) use ($user): void {
+                $query->where('reported_user_id', $user->id)
+                    ->orWhereHas('item', fn ($itemQuery) => $itemQuery->where('user_id', $user->id));
+            })
+            ->latest('id')
+            ->limit(5)
+            ->get(['id', 'admin_message', 'updated_at', 'reason']);
+
+        return view('profile.show', [
+            'user' => $user,
+            'dismissedReportMessages' => $dismissedReportMessages,
+        ]);
     }
 
     public function update(UpdateProfileRequest $request)

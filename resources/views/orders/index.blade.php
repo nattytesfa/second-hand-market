@@ -10,10 +10,6 @@
                 <h2 class="display-title mt-1.5 text-2xl leading-tight sm:text-[1.75rem]">{{ __('payments.title.orders') }}</h2>
                 <p class="mt-1 text-sm text-stone">{{ __('payments.subtitle.orders') }}</p>
             </div>
-            <a href="{{ route('wallet.index') }}" class="btn-secondary">
-                {{ __('navigation.wallet') }}
-                <span class="font-bold text-forest">{{ number_format((float) $wallet->balance, 2) }} {{ $wallet->currency }}</span>
-            </a>
         </div>
     </x-slot>
 

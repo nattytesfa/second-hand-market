@@ -89,9 +89,14 @@ class ReportManagementController extends Controller
 
     public function updateStatus(UpdateReportStatusRequest $request, Report $report): RedirectResponse
     {
-        $status = $request->validated('status');
+        $validated = $request->validated();
+        $status = $validated['status'];
+        $adminMessage = isset($validated['admin_message']) ? trim((string) $validated['admin_message']) : null;
 
-        $report->forceFill(['status' => $status])->save();
+        $report->forceFill([
+            'status' => $status,
+            'admin_message' => $adminMessage !== '' ? $adminMessage : null,
+        ])->save();
 
         return back()->with('status', __('admin.reports.status_updated', [
             'status' => __('admin.reports.statuses.'.$status),

@@ -6,7 +6,6 @@
                 <h2 class="display-title mt-1.5 text-2xl leading-tight sm:text-[1.75rem]">{{ __('payments.title.wallet') }}</h2>
                 <p class="mt-1 text-sm text-stone">{{ __('payments.subtitle.wallet') }}</p>
             </div>
-            <a href="{{ route('orders.index') }}" class="btn-secondary">{{ __('navigation.orders') }}</a>
         </div>
     </x-slot>
 
@@ -51,7 +50,6 @@
                         <h3 class="font-display text-lg font-bold text-ink">{{ __('payments.labels.recent_orders') }}</h3>
                         <p class="mt-0.5 text-xs text-stone">{{ __('payments.subtitle.orders') }}</p>
                     </div>
-                    <a href="{{ route('orders.index') }}" class="text-xs font-semibold text-forest transition hover:text-forest-deep">{{ __('payments.labels.view_all') }}</a>
                 </div>
 
                 @if ($orders->isEmpty())

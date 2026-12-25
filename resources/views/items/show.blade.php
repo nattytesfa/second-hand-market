@@ -74,38 +74,6 @@
                         </div>
 
                         <div class="mt-6 space-y-2 border-t border-slate-100 pt-6">
-                            @auth
-                                <form
-                                    method="POST"
-                                    action="{{ $isFavorited ? route('favorites.destroy', $item) : route('favorites.store', $item) }}"
-                                >
-                                    @csrf
-                                    @if ($isFavorited)
-                                        @method('DELETE')
-                                    @endif
-
-                                    <button
-                                        type="submit"
-                                        aria-pressed="{{ $isFavorited ? 'true' : 'false' }}"
-                                        @class([
-                                            'btn-secondary w-full',
-                                            '!border-forest !bg-forest !text-white hover:!bg-forest-deep' => $isFavorited,
-                                        ])
-                                    >
-                                        <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="{{ $isFavorited ? 'currentColor' : 'none' }}" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
-                                        </svg>
-                                        <span>{{ $isFavorited ? __('favorites.card.remove') : __('favorites.card.add') }}</span>
-                                    </button>
-                                </form>
-                            @else
-                                <a href="{{ route('login') }}" class="btn-secondary w-full">
-                                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
-                                    </svg>
-                                    <span>{{ __('favorites.card.login') }}</span>
-                                </a>
-                            @endauth
 
                             @auth
                                 @if ($isOwner)
@@ -250,32 +218,46 @@
                         @auth
                             @unless ($isOwner)
                                 @if ($seller)
-                                    <details class="mt-4 rounded-xl border border-slate-200 bg-fog/60 p-3.5">
-                                        <summary class="cursor-pointer text-sm font-semibold text-forest">{{ __('reports.user.action') }}</summary>
-                                        <p class="mt-2 text-xs leading-relaxed text-stone">{{ __('reports.user.body') }}</p>
+                                    <details class="group mt-4 overflow-hidden rounded-2xl border border-red-200/80 bg-white">
+                                        <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 text-sm font-semibold text-red-700 transition hover:bg-red-50/60">
+                                            <span class="flex items-center gap-2.5">
+                                                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-red-50 text-red-600 ring-1 ring-red-100">
+                                                    <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v1.5M3 21v-6m0 0 2.77-.693a9 9 0 0 1 6.208.682l.108.054a9 9 0 0 0 6.086.71l3.114-.732a48.524 48.524 0 0 1-.005-10.499l-3.11.732a9 9 0 0 1-6.085-.711l-.108-.054a9 9 0 0 0-6.208-.682L3 4.5M3 15V4.5" />
+                                                    </svg>
+                                                </span>
+                                                {{ __('reports.user.action') }}
+                                            </span>
+                                            <svg class="h-4 w-4 text-red-400 transition group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                                            </svg>
+                                        </summary>
+                                        <div class="border-t border-red-100 bg-red-50/30 px-4 py-4">
+                                            <p class="text-xs leading-relaxed text-stone">{{ __('reports.user.body') }}</p>
 
-                                        <form method="POST" action="{{ route('reports.user', $seller) }}" class="mt-3 space-y-3">
-                                            @csrf
+                                            <form method="POST" action="{{ route('reports.user', $seller) }}" class="mt-4 space-y-3">
+                                                @csrf
 
-                                            <div>
-                                                <label for="seller-report-reason" class="block text-xs font-semibold text-ink">{{ __('reports.fields.reason') }}</label>
-                                                <select id="seller-report-reason" name="reason" required class="input-sm mt-1">
-                                                    <option value="">{{ __('reports.fields.reason_placeholder') }}</option>
-                                                    @foreach ($userReportReasons as $reason)
-                                                        <option value="{{ $reason }}" @selected(old('reason') === $reason)>{{ __('reports.reasons.'.$reason) }}</option>
-                                                    @endforeach
-                                                </select>
-                                                @error('reason')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
-                                            </div>
+                                                <div>
+                                                    <label for="seller-report-reason" class="field-label text-xs">{{ __('reports.fields.reason') }}</label>
+                                                    <select id="seller-report-reason" name="reason" required class="input-sm mt-1">
+                                                        <option value="">{{ __('reports.fields.reason_placeholder') }}</option>
+                                                        @foreach ($userReportReasons as $reason)
+                                                            <option value="{{ $reason }}" @selected(old('reason') === $reason)>{{ __('reports.reasons.'.$reason) }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                    @error('reason')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
+                                                </div>
 
-                                            <div>
-                                                <label for="seller-report-description" class="block text-xs font-semibold text-ink">{{ __('reports.fields.description') }}</label>
-                                                <textarea id="seller-report-description" name="description" rows="2" maxlength="1000" placeholder="{{ __('reports.fields.description_placeholder') }}" class="input-sm mt-1"></textarea>
-                                                @error('description')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
-                                            </div>
+                                                <div>
+                                                    <label for="seller-report-description" class="field-label text-xs">{{ __('reports.fields.description') }}</label>
+                                                    <textarea id="seller-report-description" name="description" rows="2" maxlength="1000" placeholder="{{ __('reports.fields.description_placeholder') }}" class="input-sm mt-1"></textarea>
+                                                    @error('description')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
+                                                </div>
 
-                                            <button type="submit" class="btn-secondary w-full">{{ __('reports.submit') }}</button>
-                                        </form>
+                                                <button type="submit" class="btn-danger w-full py-2.5 text-xs">{{ __('reports.submit') }}</button>
+                                            </form>
+                                        </div>
                                     </details>
                                 @endif
                             @endunless
@@ -308,32 +290,46 @@
 
                     @auth
                         @unless ($isOwner)
-                            <details class="mt-8 rounded-xl border border-slate-200 bg-fog/60 p-4">
-                                <summary class="cursor-pointer text-sm font-semibold text-forest">{{ __('reports.item.action') }}</summary>
-                                <p class="mt-2 text-xs leading-relaxed text-stone">{{ __('reports.item.body') }}</p>
+                            <details class="group mt-8 overflow-hidden rounded-2xl border border-red-200/80 bg-white">
+                                <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 text-sm font-semibold text-red-700 transition hover:bg-red-50/60">
+                                    <span class="flex items-center gap-2.5">
+                                        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-red-50 text-red-600 ring-1 ring-red-100">
+                                            <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v1.5M3 21v-6m0 0 2.77-.693a9 9 0 0 1 6.208.682l.108.054a9 9 0 0 0 6.086.71l3.114-.732a48.524 48.524 0 0 1-.005-10.499l-3.11.732a9 9 0 0 1-6.085-.711l-.108-.054a9 9 0 0 0-6.208-.682L3 4.5M3 15V4.5" />
+                                            </svg>
+                                        </span>
+                                        {{ __('reports.item.action') }}
+                                    </span>
+                                    <svg class="h-4 w-4 text-red-400 transition group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                                    </svg>
+                                </summary>
+                                <div class="border-t border-red-100 bg-red-50/30 px-4 py-4">
+                                    <p class="text-xs leading-relaxed text-stone">{{ __('reports.item.body') }}</p>
 
-                                <form method="POST" action="{{ route('reports.item', $item) }}" class="mt-3 space-y-3">
-                                    @csrf
+                                    <form method="POST" action="{{ route('reports.item', $item) }}" class="mt-4 space-y-3">
+                                        @csrf
 
-                                    <div>
-                                        <label for="listing-report-reason" class="block text-xs font-semibold text-ink">{{ __('reports.fields.reason') }}</label>
-                                        <select id="listing-report-reason" name="reason" required class="input-sm mt-1">
-                                            <option value="">{{ __('reports.fields.reason_placeholder') }}</option>
-                                            @foreach ($itemReportReasons as $reason)
-                                                <option value="{{ $reason }}" @selected(old('reason') === $reason)>{{ __('reports.reasons.'.$reason) }}</option>
-                                            @endforeach
-                                        </select>
-                                        @error('reason')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
-                                    </div>
+                                        <div>
+                                            <label for="listing-report-reason" class="field-label text-xs">{{ __('reports.fields.reason') }}</label>
+                                            <select id="listing-report-reason" name="reason" required class="input-sm mt-1">
+                                                <option value="">{{ __('reports.fields.reason_placeholder') }}</option>
+                                                @foreach ($itemReportReasons as $reason)
+                                                    <option value="{{ $reason }}" @selected(old('reason') === $reason)>{{ __('reports.reasons.'.$reason) }}</option>
+                                                @endforeach
+                                            </select>
+                                            @error('reason')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
+                                        </div>
 
-                                    <div>
-                                        <label for="listing-report-description" class="block text-xs font-semibold text-ink">{{ __('reports.fields.description') }}</label>
-                                        <textarea id="listing-report-description" name="description" rows="3" maxlength="1000" placeholder="{{ __('reports.fields.description_placeholder') }}" class="input-sm mt-1"></textarea>
-                                        @error('description')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
-                                    </div>
+                                        <div>
+                                            <label for="listing-report-description" class="field-label text-xs">{{ __('reports.fields.description') }}</label>
+                                            <textarea id="listing-report-description" name="description" rows="3" maxlength="1000" placeholder="{{ __('reports.fields.description_placeholder') }}" class="input-sm mt-1"></textarea>
+                                            @error('description')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
+                                        </div>
 
-                                    <button type="submit" class="btn-secondary sm:w-auto">{{ __('reports.submit') }}</button>
-                                </form>
+                                        <button type="submit" class="btn-danger w-full py-2.5 text-xs sm:w-auto sm:px-5">{{ __('reports.submit') }}</button>
+                                    </form>
+                                </div>
                             </details>
                         @endunless
                     @endauth

@@ -48,7 +48,6 @@
                 </div>
 
                 <div class="flex-1 overflow-y-auto px-3 py-5">
-                    <p class="px-3 pb-3 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">{{ __('admin.eyebrow') }}</p>
                     @include('admin.partials.nav')
                 </div>
 
@@ -85,7 +84,18 @@
                             <span class="h-1.5 w-1.5 rounded-full bg-blue-600"></span>
                             {{ __('admin.title') }}
                         </span>
-                        <span class="hidden text-sm text-stone sm:inline">{{ __('admin.eyebrow') }}</span>
+
+                        @php($pendingReportCount = \App\Models\Report::query()->where('status', \App\Models\Report::STATUS_PENDING)->count())
+                        @if ($pendingReportCount > 0)
+                            <a href="{{ route('admin.reports.index', ['status' => \App\Models\Report::STATUS_PENDING]) }}" class="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-2.5 py-1 text-[11px] font-semibold text-rose-700 ring-1 ring-inset ring-rose-600/10 transition hover:bg-rose-100">
+                                <span class="relative flex h-1.5 w-1.5">
+                                    <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose-400 opacity-75"></span>
+                                    <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-rose-500"></span>
+                                </span>
+                                <span class="sm:hidden">{{ number_format($pendingReportCount) }}</span>
+                                <span class="hidden sm:inline">{{ number_format($pendingReportCount) }} {{ __('admin.nav.reports') }}</span>
+                            </a>
+                        @endif
 
                         <div class="flex-1"></div>
 

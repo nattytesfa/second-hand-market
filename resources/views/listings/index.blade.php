@@ -25,7 +25,6 @@
     </x-slot>
 
     <div class="space-y-5">
-        <x-auth-session-status :status="session('status')" />
 
         @if ($items->isEmpty())
             <div class="animate-fade-up rounded-panel border border-dashed border-slate-300 bg-white/80 p-8 text-center shadow-soft sm:p-14">

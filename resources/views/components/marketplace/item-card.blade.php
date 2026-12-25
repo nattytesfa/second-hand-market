@@ -39,42 +39,32 @@
                         {{ __('marketplace.card.featured') }}
                     </span>
                 @endif
-                @if ($item->is_negotiable)
-                    <span class="badge border border-white/50 bg-white/90 text-forest shadow-soft backdrop-blur-sm">{{ __('marketplace.card.negotiable') }}</span>
-                @endif
             </div>
         </div>
 
-        <div class="flex flex-1 flex-col p-4 sm:p-5">
-            <p class="truncate text-[11px] font-bold uppercase tracking-[0.12em] text-forest">
+        <div class="flex flex-1 flex-col p-4">
+            <p class="truncate text-[11px] font-semibold uppercase tracking-[0.12em] text-stone">
                 {{ $primaryCategory?->translatedName() }}
-                @if ($primaryCategory && $category && $primaryCategory->id !== $category->id)
-                    <span class="font-medium normal-case tracking-normal text-stone"> · {{ $category->translatedName() }}</span>
-                @endif
             </p>
 
-            <h3 class="mt-2 line-clamp-2 break-words font-display text-[15px] font-bold leading-snug text-ink transition group-hover:text-forest">
+            <h3 class="mt-1.5 line-clamp-2 break-words font-display text-[15px] font-bold leading-snug text-ink transition group-hover:text-forest">
                 {{ $item->title }}
             </h3>
 
-            <div class="mt-3 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
-                <span class="font-display text-[1.35rem] font-extrabold tracking-tight text-ink">{{ number_format((float) $item->price, 2) }}</span>
-                <span class="text-xs font-bold text-stone">ETB</span>
-            </div>
-            <p class="mt-0.5 text-[11px] font-semibold {{ $item->is_negotiable ? 'text-forest' : 'text-stone-light' }}">
-                {{ $item->is_negotiable ? __('marketplace.card.negotiable') : __('marketplace.card.fixed_price') }}
-            </p>
-
-            <div class="mt-auto flex flex-wrap items-center gap-1.5 pt-4">
-                <span class="badge bg-fog text-stone">{{ __('listings.condition.'.$item->condition->value) }}</span>
-                <span class="badge bg-fog text-stone">{{ $item->area?->translatedName() }}</span>
+            <div class="mt-3 flex items-baseline gap-1.5">
+                <span class="font-display text-[1.3rem] font-extrabold tracking-tight text-ink">{{ number_format((float) $item->price, 2) }}</span>
+                <span class="text-xs font-semibold text-stone">ETB</span>
             </div>
 
-            <div class="mt-3 flex items-center justify-between gap-2 border-t border-slate-100 pt-3 text-[11px] font-medium text-stone-light">
-                <span>{{ __('marketplace.card.published') }} {{ $item->created_at?->translatedFormat('M j, Y') }}</span>
-                <svg class="h-3.5 w-3.5 -translate-x-1 text-forest opacity-0 transition duration-200 group-hover:translate-x-0 group-hover:opacity-100" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-                </svg>
+            <div class="mt-auto flex items-center justify-between gap-3 pt-4 text-xs">
+                <span @class([
+                    'font-semibold',
+                    'text-forest' => $item->is_negotiable,
+                    'text-stone' => ! $item->is_negotiable,
+                ])>
+                    {{ $item->is_negotiable ? __('marketplace.card.negotiable') : __('marketplace.card.fixed_price') }}
+                </span>
+                <span class="text-stone">{{ $item->created_at?->translatedFormat('M j') }}</span>
             </div>
         </div>
     </a>

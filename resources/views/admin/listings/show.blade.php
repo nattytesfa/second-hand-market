@@ -26,7 +26,6 @@
 
     <div class="animate-fade-up space-y-6">
 
-        <x-auth-session-status :status="session('status')" />
 
         <div class="grid gap-6 lg:grid-cols-3">
             <section class="space-y-6 lg:col-span-2">

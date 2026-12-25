@@ -58,16 +58,6 @@
                         {{ __('navigation.dashboard') }}
                     </a>
 
-                    <a href="{{ route('marketplace.index') }}" @class([
-                        'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition',
-                        'bg-slate-100 font-semibold text-ink' => request()->routeIs('marketplace.*', 'items.*'),
-                        'text-stone hover:bg-slate-50 hover:text-ink' => ! request()->routeIs('marketplace.*', 'items.*'),
-                    ])>
-                        <svg class="h-5 w-5 {{ request()->routeIs('marketplace.*', 'items.*') ? 'text-forest' : 'text-slate-400' }}" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z" />
-                        </svg>
-                        {{ __('marketplace.nav.browse') }}
-                    </a>
 
                     <a href="{{ route('favorites.index') }}" @class([
                         'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition',
@@ -209,12 +199,6 @@
                             </svg>
                         </button>
 
-                        <a href="{{ route('marketplace.index') }}" class="hidden items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-stone transition hover:bg-slate-50 hover:text-ink sm:inline-flex">
-                            <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z" />
-                            </svg>
-                            {{ __('marketplace.nav.browse') }}
-                        </a>
 
                         <div class="flex-1"></div>
 

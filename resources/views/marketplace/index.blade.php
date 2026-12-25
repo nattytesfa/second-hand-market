@@ -77,8 +77,7 @@
             </nav>
 
             <div class="mt-5 max-w-2xl">
-                <p class="eyebrow">{{ __('marketplace.nav.browse') }}</p>
-                <h1 class="mt-2 display-title text-3xl font-extrabold sm:text-4xl">
+                <h1 class="display-title text-3xl font-extrabold sm:text-4xl">
                     @if ($filters['q'])
                         {{ __('marketplace.index.search_heading', ['term' => $filters['q']]) }}
                     @else

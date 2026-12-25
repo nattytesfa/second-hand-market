@@ -6,14 +6,10 @@
                 <h1 class="display-title mt-1.5 text-2xl leading-tight sm:text-[1.75rem]">{{ __('favorites.heading') }}</h1>
                 <p class="mt-1.5 max-w-2xl text-sm leading-relaxed text-stone">{{ __('favorites.subheading') }}</p>
             </div>
-            <a href="{{ route('marketplace.index') }}" class="btn-primary">
-                {{ __('favorites.browse') }}
-            </a>
         </div>
     </x-slot>
 
     <div class="space-y-5">
-        <x-auth-session-status :status="session('status')" />
 
         @if (session('error'))
             <div class="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm font-medium text-red-800" role="alert">
@@ -30,14 +26,12 @@
                 </span>
                 <h2 class="mt-4 font-display text-xl font-bold text-ink">{{ __('favorites.empty_title') }}</h2>
                 <p class="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-stone">{{ __('favorites.empty_body') }}</p>
-                <a href="{{ route('marketplace.index') }}" class="btn-primary mt-5">{{ __('favorites.empty_cta') }}</a>
             </div>
         @else
             <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white px-4 py-3 shadow-soft sm:px-5">
                 <p class="text-sm font-semibold text-forest" aria-live="polite">
                     {{ trans_choice('favorites.count', $favorites->total(), ['count' => number_format($favorites->total())]) }}
                 </p>
-                <a href="{{ route('marketplace.index') }}" class="text-xs font-semibold text-forest transition hover:text-forest-deep">{{ __('favorites.browse') }}</a>
             </div>
 
             <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
