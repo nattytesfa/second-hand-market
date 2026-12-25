@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\ReportManagementController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\UserManagementController;
 use App\Http\Controllers\ConversationController;
+use App\Http\Controllers\ExchangeOfferController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\ItemImageController;
@@ -102,6 +103,25 @@ Route::middleware('buyer.only')->group(function () {
             ->whereNumber('conversation')
             ->middleware('throttle:reports')
             ->name('reports.conversation');
+
+        // Item exchange offers (swap instead of buy).
+        Route::get('/exchanges', [ExchangeOfferController::class, 'index'])->name('exchanges.index');
+        Route::post('/items/{item}/exchange-offers', [ExchangeOfferController::class, 'store'])
+            ->whereNumber('item')
+            ->middleware(['phone.verified', 'throttle:conversations'])
+            ->name('exchange-offers.store');
+        Route::post('/exchange-offers/{exchangeOffer}/accept', [ExchangeOfferController::class, 'accept'])
+            ->whereNumber('exchangeOffer')
+            ->middleware('phone.verified')
+            ->name('exchange-offers.accept');
+        Route::post('/exchange-offers/{exchangeOffer}/decline', [ExchangeOfferController::class, 'decline'])
+            ->whereNumber('exchangeOffer')
+            ->middleware('phone.verified')
+            ->name('exchange-offers.decline');
+        Route::post('/exchange-offers/{exchangeOffer}/cancel', [ExchangeOfferController::class, 'cancel'])
+            ->whereNumber('exchangeOffer')
+            ->middleware('phone.verified')
+            ->name('exchange-offers.cancel');
 
         Route::middleware('phone.verified')->group(function () {
             Route::get('/listings', [ItemController::class, 'index'])->name('listings.index');

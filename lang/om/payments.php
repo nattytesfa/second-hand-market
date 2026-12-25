@@ -47,7 +47,7 @@ return [
         'refund' => 'Deebii kaffaltii',
         'credit' => 'Liqii',
         'debit' => 'Dibii',
-        'adjustment' => 'Hir'iso',
+        'adjustment' => 'Hir\'iso',
     ],
 
     'labels' => [

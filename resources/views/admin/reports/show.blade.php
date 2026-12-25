@@ -63,7 +63,7 @@
 
                     @if ($report->admin_message)
                         <div class="mt-6 rounded-2xl border border-slate-200 bg-slate-50/80 p-4">
-                            <p class="text-[11px] font-semibold uppercase tracking-wider text-stone">{{ __('admin.reports.admin_message') }}</p>
+                            <p class="text-[11px] font-semibold uppercase tracking-wider text-stone">{{ __('admin.reports.message_to_reported_user') }}</p>
                             <p class="mt-2 whitespace-pre-line text-sm leading-relaxed text-ink">{{ $report->admin_message }}</p>
                         </div>
                     @endif
@@ -144,7 +144,7 @@
                         </div>
 
                         <div>
-                            <label for="admin-message" class="field-label">{{ __('admin.reports.admin_message') }}</label>
+                            <label for="admin-message" class="field-label">{{ __('admin.reports.message_to_reported_user') }}</label>
                             <textarea id="admin-message" name="admin_message" rows="4" maxlength="1000" class="input mt-1.5" placeholder="{{ __('admin.reports.admin_message_placeholder') }}">{{ old('admin_message', $report->admin_message) }}</textarea>
                             <p class="mt-1.5 text-xs leading-relaxed text-stone">{{ __('admin.reports.admin_message_help') }}</p>
                             <x-input-error :messages="$errors->get('admin_message')" class="mt-1.5" />

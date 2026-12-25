@@ -12,6 +12,8 @@ use App\Policies\ItemImagePolicy;
 use App\Policies\ItemPolicy;
 use App\Policies\ReportPolicy;
 use App\Policies\UserPolicy;
+use App\Models\ExchangeOffer;
+use App\Policies\ExchangeOfferPolicy;
 use App\Services\AfroMessageOtpProvider;
 use App\Services\Contracts\ItemImageProcessor;
 use App\Services\Contracts\OtpProvider;
@@ -59,6 +61,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(ItemImage::class, ItemImagePolicy::class);
         Gate::policy(Conversation::class, ConversationPolicy::class);
         Gate::policy(Report::class, ReportPolicy::class);
+        Gate::policy(ExchangeOffer::class, ExchangeOfferPolicy::class);
 
         // Chat and report endpoints are rate limited per authenticated user
         // (or per IP for guests, though the routes require authentication).

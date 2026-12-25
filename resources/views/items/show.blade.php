@@ -166,6 +166,68 @@
                                 @endguest
 
                                 <p class="mt-3 text-[11px] leading-relaxed text-stone">{{ __('payments.help.guarantee') }}</p>
+
+                                @auth
+                                    @unless ($isOwner)
+                                        <div class="mt-5 border-t border-slate-100 pt-5">
+                                            <p class="text-sm font-semibold text-ink">{{ __('exchanges.item.title') }}</p>
+                                            <p class="mt-1 text-xs leading-relaxed text-stone">{{ __('exchanges.item.body') }}</p>
+
+                                            @if (! auth()->user()->isPhoneVerified())
+                                                <a href="{{ route('otp.create') }}" class="btn-secondary mt-3 w-full">{{ __('navigation.verify_phone') }}</a>
+                                            @elseif ($myPendingExchangeOffer)
+                                                <div class="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-3">
+                                                    <div class="flex items-center justify-between gap-2">
+                                                        <span class="text-xs font-semibold text-amber-900">{{ __('exchanges.status.pending') }}</span>
+                                                        <a href="{{ route('exchanges.index', ['direction' => 'sent']) }}" class="text-xs font-semibold text-forest hover:text-forest-deep">{{ __('exchanges.item.view_offers') }}</a>
+                                                    </div>
+                                                    <p class="mt-1 text-xs text-amber-800">
+                                                        {{ __('exchanges.item.pending_for', ['item' => $myPendingExchangeOffer->offeredItem?->title ?? __('exchanges.item.your_item')]) }}
+                                                    </p>
+                                                    <form method="POST" action="{{ route('exchange-offers.cancel', $myPendingExchangeOffer) }}" class="mt-2">
+                                                        @csrf
+                                                        <button type="submit" class="btn-secondary w-full py-2 text-xs">{{ __('exchanges.actions.cancel') }}</button>
+                                                    </form>
+                                                </div>
+                                            @elseif ($myExchangeableItems->isEmpty())
+                                                <p class="mt-3 text-xs text-stone">{{ __('exchanges.item.no_items') }}</p>
+                                                <a href="{{ route('listings.create') }}" class="btn-secondary mt-2 w-full">{{ __('listings.create.action') }}</a>
+                                            @else
+                                                <details class="group mt-3 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+                                                    <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-ink transition hover:bg-slate-50">
+                                                        <span>{{ __('exchanges.item.propose') }}</span>
+                                                        <svg class="h-4 w-4 text-slate-400 transition group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                                                        </svg>
+                                                    </summary>
+                                                    <div class="border-t border-slate-100 bg-slate-50/50 px-4 py-4">
+                                                        <form method="POST" action="{{ route('exchange-offers.store', $item) }}" class="space-y-3">
+                                                            @csrf
+                                                            <div>
+                                                                <label for="offered_item_id" class="field-label text-xs">{{ __('exchanges.fields.your_item') }}</label>
+                                                                <select id="offered_item_id" name="offered_item_id" required class="input-sm mt-1">
+                                                                    <option value="">{{ __('exchanges.fields.your_item_placeholder') }}</option>
+                                                                    @foreach ($myExchangeableItems as $myItem)
+                                                                        <option value="{{ $myItem->id }}" @selected((string) old('offered_item_id') === (string) $myItem->id)>
+                                                                            {{ $myItem->title }} — {{ number_format((float) $myItem->price) }} {{ config('marketplace.currency', 'ETB') }}
+                                                                        </option>
+                                                                    @endforeach
+                                                                </select>
+                                                                @error('offered_item_id')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
+                                                            </div>
+                                                            <div>
+                                                                <label for="exchange-message" class="field-label text-xs">{{ __('exchanges.fields.message') }}</label>
+                                                                <textarea id="exchange-message" name="message" rows="2" maxlength="1000" class="input-sm mt-1" placeholder="{{ __('exchanges.fields.message_placeholder') }}">{{ old('message') }}</textarea>
+                                                                @error('message')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
+                                                            </div>
+                                                            <button type="submit" class="btn-secondary w-full">{{ __('exchanges.actions.send_offer') }}</button>
+                                                        </form>
+                                                    </div>
+                                                </details>
+                                            @endif
+                                        </div>
+                                    @endunless
+                                @endauth
                             </div>
                         @endunless
 

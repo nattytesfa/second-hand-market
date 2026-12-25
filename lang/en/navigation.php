@@ -9,6 +9,7 @@ return [
     'inbox' => 'Inbox',
     'wallet' => 'Wallet',
     'orders' => 'Orders',
+    'exchanges' => 'Exchanges',
     'create_listing' => 'Sell an Item',
     'moderation' => 'Moderation',
     'admin' => 'Admin',

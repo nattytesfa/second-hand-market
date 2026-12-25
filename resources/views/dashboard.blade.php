@@ -10,6 +10,15 @@
         ->whereHas('conversation', fn ($query) => $query->forParticipant($user))
         ->count();
 
+    $pendingExchangeCount = \App\Models\ExchangeOffer::query()
+        ->where('receiver_id', $user->id)
+        ->where('status', \App\Models\ExchangeOffer::STATUS_PENDING)
+        ->count();
+    $sentExchangeCount = \App\Models\ExchangeOffer::query()
+        ->where('requester_id', $user->id)
+        ->where('status', \App\Models\ExchangeOffer::STATUS_PENDING)
+        ->count();
+
     $metrics = [
         [
             'label' => __('navigation.my_listings'),
@@ -20,12 +29,12 @@
             'meta' => $pendingListingCount > 0 ? $pendingListingCount.' '.__('listings.status.pending') : __('listings.status.active').': '.$activeListingCount,
         ],
         [
-            'label' => __('listings.status.active'),
-            'value' => $activeListingCount,
-            'href' => route('listings.index'),
-            'icon' => 'M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',
+            'label' => __('navigation.exchanges'),
+            'value' => $pendingExchangeCount,
+            'href' => route('exchanges.index'),
+            'icon' => 'M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5',
             'icon_wrap' => 'bg-emerald-50 text-emerald-600',
-            'meta' => __('navigation.my_listings'),
+            'meta' => $sentExchangeCount > 0 ? __('exchanges.dashboard.sent_pending', ['count' => $sentExchangeCount]) : __('exchanges.dashboard.received_pending'),
         ],
         [
             'label' => __('navigation.favorites'),

@@ -109,6 +109,17 @@
                         {{ __('navigation.orders') }}
                     </a>
 
+                    <a href="{{ route('exchanges.index') }}" @class([
+                        'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition',
+                        'bg-slate-100 font-semibold text-ink' => request()->routeIs('exchanges.*'),
+                        'text-stone hover:bg-slate-50 hover:text-ink' => ! request()->routeIs('exchanges.*'),
+                    ])>
+                        <svg class="h-5 w-5 {{ request()->routeIs('exchanges.*') ? 'text-forest' : 'text-slate-400' }}" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
+                        </svg>
+                        {{ __('navigation.exchanges') }}
+                    </a>
+
                     <div class="my-3 border-t border-slate-100"></div>
 
                     @if ($user->phone_verified_at)

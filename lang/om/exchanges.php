@@ -1,0 +1,50 @@
+<?php
+
+return [
+    'page' => [
+        'title' => 'Jijjiirraa',
+        'eyebrow' => 'Meeshaalee jijjiirraa',
+        'heading' => 'Gaaffii jijjiirraa',
+        'subtitle' => 'Gaaffii jijjiirraa ergi, kan ergite ykn fudhatte hordofi, yeroo namni waliif jijjiiruu barbaadu deebii kenni.',
+    ],
+    'tabs' => ['received' => 'Fudhatame', 'sent' => 'Ergame'],
+    'fields' => [
+        'status' => 'Haala',
+        'your_item' => 'Meeshaa kee dhiheessitu',
+        'your_item_placeholder' => 'Tarreeffama kee sochii irraa filadhu',
+        'message' => 'Ergaa (filannoo)',
+        'message_placeholder' => 'Waaʼee jijjiirraa ergaa gabaabaa barreessi...',
+    ],
+    'filters' => ['all_statuses' => 'Haala hunda'],
+    'actions' => ['filter' => 'Calali', 'send_offer' => 'Gaaffii jijjiirraa ergi', 'accept' => 'Fudhadhu', 'decline' => 'Didi', 'cancel' => 'Gaaffii haqi'],
+    'status' => ['pending' => 'Eegamaa jira', 'accepted' => 'Fudhatameera', 'declined' => 'Didameera', 'cancelled' => 'Haqameera'],
+    'labels' => ['from' => 'Irraa', 'to' => 'Gara', 'user' => 'Fayyadamaa', 'their_item_wanted' => 'Meeshaa barbaadame', 'item_offered' => 'Meeshaa dhihaate', 'message' => 'Ergaa', 'deleted_item' => 'Tarreeffamni hin jiru', 'responded_at' => 'Yeroo haaromfame :time'],
+    'item' => [
+        'title' => 'Bituu mannaa jijjiirraa',
+        'body' => 'Tarreeffama kee sochii keessaa tokko meeshaa kanaaf dhiheessi.',
+        'propose' => 'Jijjiirraa dhiheessi',
+        'view_offers' => 'Gaaffii ilaali',
+        'pending_for' => 'Tarreeffama kanaaf ":item" duraan dhiheessiteetta.',
+        'your_item' => 'meeshaa kee',
+        'no_items' => 'Jijjiirraa dhiheessuuf tarreeffama sochii qabaachuu qabda.',
+    ],
+    'empty' => ['title' => 'Gaaffiin jijjiirraa hin jiru', 'sent' => 'Gaaffiin ati ergitu asitti ni mulʼata.', 'received' => 'Yeroo namni tarreeffama kee jijjiiruu gaafatu asitti ni mulʼata.'],
+    'inbox' => [
+        'sent' => ':name meeshaa :offered meeshaa :requested waliin jijjiiruuf gaafateera.',
+        'accepted' => 'Gaaffiin jijjiirraa :offered fi :requested gidduu fudhatameera. Meeshaaleen lamaan akka gurguramaniitti mallatteeffaman.',
+    ],
+    'dashboard' => ['sent_pending' => 'Ergame eegamaa: :count', 'received_pending' => 'Gaaffii fudhatame eegamaa jiru'],
+    'messages' => [
+        'sent' => 'Gaaffiin jijjiirraa ergameera.',
+        'accepted' => 'Gaaffiin jijjiirraa fudhatameera. Meeshaaleen lamaan akka gurguramaniitti mallatteeffaman.',
+        'declined' => 'Gaaffiin jijjiirraa didameera.',
+        'cancelled' => 'Gaaffiin jijjiirraa haqameera.',
+        'item_not_available' => 'Tarreeffamni kun jijjiirraaf hin argamu.',
+        'own_item' => 'Tarreeffama kee mataa keetiif gaaffii jijjiirraa dhiheessuu hin dandeessu.',
+        'offered_item_invalid' => 'Maaloo meeshaa kee sochii keessaa tokko filadhu.',
+        'offered_item_not_available' => 'Meeshaan ati dhiheessite amma hin argamu.',
+        'already_pending' => 'Meeshaalee kanaaf gaaffiin jijjiirraa eegamaa duraan jira.',
+        'not_pending' => 'Gaaffiin jijjiirraa kun amma eegamaa miti.',
+        'items_no_longer_available' => 'Meeshaalee keessaa tokko jijjiirraaf hin argamu.',
+    ],
+];

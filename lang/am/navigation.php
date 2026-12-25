@@ -9,6 +9,7 @@ return [
     'inbox' => 'መልዕክት ሳጥን',
     'wallet' => 'ኪስ ቦርሳ',
     'orders' => 'ትዕዛዞች',
+    'exchanges' => 'ልውውጦች',
     'create_listing' => 'እቃ ሽጥ',
     'moderation' => 'ግምገማ',
     'admin' => 'አስተዳደር',

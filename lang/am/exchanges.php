@@ -1,0 +1,50 @@
+<?php
+
+return [
+    'page' => [
+        'title' => 'ልውውጦች',
+        'eyebrow' => 'እቃዎችን ይቀያይሩ',
+        'heading' => 'የልውውጥ ጥያቄዎች',
+        'subtitle' => 'የእቃ ልውውጥ ጥያቄ ይላኩ፣ የላኩትን ወይም የተቀበሉትን ይከታተሉ እና ምላሽ ይስጡ።',
+    ],
+    'tabs' => ['received' => 'የተቀበሉ', 'sent' => 'የተላኩ'],
+    'fields' => [
+        'status' => 'ሁኔታ',
+        'your_item' => 'የሚያቀርቡት እቃዎ',
+        'your_item_placeholder' => 'ከንቁ ማስታወቂያዎችዎ ውስጥ ይምረጡ',
+        'message' => 'መልዕክት (አማራጭ)',
+        'message_placeholder' => 'ስለ ልውውጡ አጭር መልዕክት ያክሉ...',
+    ],
+    'filters' => ['all_statuses' => 'ሁሉም ሁኔታዎች'],
+    'actions' => ['filter' => 'አጣራ', 'send_offer' => 'የልውውጥ ጥያቄ ላክ', 'accept' => 'ተቀበል', 'decline' => 'አትቀበል', 'cancel' => 'ጥያቄ ሰርዝ'],
+    'status' => ['pending' => 'በመጠባበቅ ላይ', 'accepted' => 'ተቀባይነት አግኝቷል', 'declined' => 'ተቀባይነት አላገኘም', 'cancelled' => 'ተሰርዟል'],
+    'labels' => ['from' => 'ከ', 'to' => 'ለ', 'user' => 'ተጠቃሚ', 'their_item_wanted' => 'የሚፈለገው እቃ', 'item_offered' => 'የቀረበው እቃ', 'message' => 'መልዕክት', 'deleted_item' => 'ማስታወቂያው አይገኝም', 'responded_at' => 'ተዘምኗል :time'],
+    'item' => [
+        'title' => 'ከመግዛት ይልቅ ይቀያይሩ',
+        'body' => 'ለዚህ እቃ ከንቁ ማስታወቂያዎችዎ አንዱን ለልውውጥ ያቅርቡ።',
+        'propose' => 'ልውውጥ ያቅርቡ',
+        'view_offers' => 'ጥያቄዎችን ይመልከቱ',
+        'pending_for' => 'ለዚህ ማስታወቂያ ":item" ን አስቀድመው አቅርበዋል።',
+        'your_item' => 'እቃዎ',
+        'no_items' => 'ልውውጥ ለማቅረብ ንቁ ማስታወቂያ ያስፈልግዎታል።',
+    ],
+    'empty' => ['title' => 'ገና የልውውጥ ጥያቄ የለም', 'sent' => 'የሚልኳቸው ጥያቄዎች እዚህ ይታያሉ።', 'received' => 'ለማስታወቂያዎ ልውውጥ ሲጠየቅ እዚህ ይታያል።'],
+    'inbox' => [
+        'sent' => ':name የ:offered እቃን በ:requested ለመለዋወጥ ሀሳብ አቅርቧል።',
+        'accepted' => 'በ:offered እና :requested መካከል ያለው የልውውጥ ጥያቄ ተቀባይነት አግኝቷል። ሁለቱም እቃዎች እንደተሸጡ ምልክት ተደርገዋል።',
+    ],
+    'dashboard' => ['sent_pending' => 'የተላኩ በመጠባበቅ: :count', 'received_pending' => 'የተቀበሉ በመጠባበቅ ላይ ጥያቄዎች'],
+    'messages' => [
+        'sent' => 'የልውውጥ ጥያቄ ተልኳል።',
+        'accepted' => 'የልውውጥ ጥያቄ ተቀባይነት አግኝቷል። ሁለቱም እቃዎች እንደተሸጡ ምልክት ተደርገዋል።',
+        'declined' => 'የልውውጥ ጥያቄ ተቀባይነት አላገኘም።',
+        'cancelled' => 'የልውውጥ ጥያቄ ተሰርዟል።',
+        'item_not_available' => 'ይህ ማስታወቂያ ለልውውጥ አይገኝም።',
+        'own_item' => 'ለራስዎ ማስታወቂያ የልውውጥ ጥያቄ ማቅረብ አይችሉም።',
+        'offered_item_invalid' => 'እባክዎ ለማቅረብ ከንቁ ማስታወቂያዎችዎ ይምረጡ።',
+        'offered_item_not_available' => 'ያቀረቡት እቃ አሁን አይገኝም።',
+        'already_pending' => 'ለዚህ ጥንድ እቃዎች በመጠባበቅ ላይ ያለ ጥያቄ አለዎት።',
+        'not_pending' => 'ይህ የልውውጥ ጥያቄ ከአሁን በኋላ በመጠባበቅ ላይ አይደለም።',
+        'items_no_longer_available' => 'ከእቃዎቹ አንዱ ለልውውጥ አይገኝም።',
+    ],
+];

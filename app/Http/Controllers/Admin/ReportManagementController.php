@@ -7,6 +7,8 @@ use App\Http\Requests\Admin\IndexReportsRequest;
 use App\Http\Requests\Admin\UpdateReportStatusRequest;
 use App\Models\Report;
 use App\Support\LikePattern;
+use App\Support\ConversationService;
+use App\Models\Item;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
@@ -92,14 +94,97 @@ class ReportManagementController extends Controller
         $validated = $request->validated();
         $status = $validated['status'];
         $adminMessage = isset($validated['admin_message']) ? trim((string) $validated['admin_message']) : null;
+        $adminMessage = $adminMessage !== '' ? $adminMessage : null;
 
         $report->forceFill([
             'status' => $status,
-            'admin_message' => $adminMessage !== '' ? $adminMessage : null,
+            'admin_message' => $adminMessage,
         ])->save();
+
+        // Deliver admin message to the reported user's inbox when dismissed.
+        if ($status === Report::STATUS_DISMISSED && $adminMessage) {
+            $this->deliverDismissMessageToInbox($request, $report, $adminMessage);
+        }
 
         return back()->with('status', __('admin.reports.status_updated', [
             'status' => __('admin.reports.statuses.'.$status),
         ]));
+    }
+
+    private function deliverDismissMessageToInbox($request, Report $report, string $adminMessage): void
+    {
+        $report->loadMissing(['reportedUser', 'item.user', 'conversation.item.user']);
+        $admin = $request->user();
+        $recipient = $report->reportedUser;
+
+        // If report targets an item, message the item owner.
+        $item = $report->item;
+        if (! $recipient && $item) {
+            $recipient = $item->user;
+        }
+
+        // Conversation report: use the conversation's item context for a deliverable inbox thread.
+        if (! $item && $report->conversation?->item) {
+            $item = $report->conversation->item;
+        }
+
+        // User-only report: best-effort fallback to a recent item owned by the reported user.
+        if (! $item && $recipient) {
+            $item = Item::query()->where('user_id', $recipient->id)->latest('id')->first();
+        }
+
+        if (! $recipient || ! $item || ! $admin) {
+            return;
+        }
+
+        // Don't create a self-conversation.
+        if ((int) $recipient->id === (int) $admin->id) {
+            return;
+        }
+
+        // Conversation model is item+buyer scoped. Use admin as buyer and recipient as seller when possible;
+        // otherwise fallback to recipient as buyer.
+        $buyer = $admin;
+        $seller = $recipient;
+        if ((int) $item->user_id === (int) $admin->id) {
+            $buyer = $recipient;
+            $seller = $admin;
+        } elseif ((int) $item->user_id === (int) $recipient->id) {
+            $buyer = $admin;
+            $seller = $recipient;
+        } else {
+            // Item belongs to someone else; use recipient as buyer on this item thread.
+            $buyer = $recipient;
+            $seller = $item->user;
+            if (! $seller || (int) $seller->id === (int) $recipient->id) {
+                return;
+            }
+        }
+
+        $body = __('admin.reports.inbox_dismissed_message', [
+            'item' => $item->title,
+        ]) . "\n\n" . $adminMessage;
+
+        try {
+            $conversation = \App\Models\Conversation::query()->firstOrCreate(
+                ['item_id' => $item->id, 'buyer_id' => $buyer->id],
+                ['seller_id' => $seller->id]
+            );
+        } catch (\Illuminate\Database\UniqueConstraintViolationException) {
+            $conversation = \App\Models\Conversation::query()
+                ->where('item_id', $item->id)
+                ->where('buyer_id', $buyer->id)
+                ->first();
+        }
+
+        if (! $conversation) {
+            return;
+        }
+
+        $message = $conversation->messages()->create([
+            'sender_id' => $admin->id,
+            'body' => $body,
+        ]);
+        $conversation->forceFill(['last_message_at' => $message->created_at ?? now()])->save();
     }
 }

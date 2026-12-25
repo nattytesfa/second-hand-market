@@ -6,6 +6,7 @@ use App\Enums\ItemStatus;
 use App\Models\Item;
 use App\Models\Order;
 use App\Models\Report;
+use App\Models\ExchangeOffer;
 use App\Services\ItemViewCounter;
 use App\Services\MarketplaceListingService;
 use Illuminate\Http\RedirectResponse;
@@ -47,6 +48,8 @@ class PublicItemController extends Controller
         }
 
         $activeOrder = null;
+        $myExchangeableItems = collect();
+        $myPendingExchangeOffer = null;
         $user = $request->user();
         if ($user !== null && $item->status === ItemStatus::Active) {
             $activeOrder = Order::query()
@@ -60,6 +63,23 @@ class PublicItemController extends Controller
                 ->with('escrow')
                 ->latest('id')
                 ->first();
+
+            if (! $item->isOwnedBy($user) && $user->isActive() && ! $user->hasAdminAccess()) {
+                $myExchangeableItems = Item::query()
+                    ->where('user_id', $user->id)
+                    ->where('status', ItemStatus::Active)
+                    ->with('primaryImage')
+                    ->latest('id')
+                    ->get(['id', 'title', 'price', 'user_id', 'status']);
+
+                $myPendingExchangeOffer = ExchangeOffer::query()
+                    ->where('requested_item_id', $item->id)
+                    ->where('requester_id', $user->id)
+                    ->where('status', ExchangeOffer::STATUS_PENDING)
+                    ->with('offeredItem.primaryImage')
+                    ->latest('id')
+                    ->first();
+            }
         }
 
         $similarItems = $this->listings->similar($item);
@@ -71,7 +91,7 @@ class PublicItemController extends Controller
             'slug' => $canonicalSlug,
         ]);
 
-        return view('items.show', compact('item', 'title', 'metaDescription', 'canonicalUrl', 'similarItems', 'activeOrder') + [
+        return view('items.show', compact('item', 'title', 'metaDescription', 'canonicalUrl', 'similarItems', 'activeOrder', 'myExchangeableItems', 'myPendingExchangeOffer') + [
             'itemReportReasons' => Report::reasonsFor(Report::TARGET_ITEM),
             'userReportReasons' => Report::reasonsFor(Report::TARGET_USER),
         ]);

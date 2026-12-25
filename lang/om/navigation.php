@@ -9,6 +9,7 @@ return [
     'inbox' => 'Saanduqa Ergaa',
     'wallet' => 'Boorsaa',
     'orders' => 'Ajajoota',
+    'exchanges' => 'Jijjiirraa',
     'create_listing' => 'Meeshaa Gurguri',
     'moderation' => 'Gamaaggama',
     'admin' => 'Bulchiinsa',
